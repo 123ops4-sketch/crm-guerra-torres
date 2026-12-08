@@ -149,6 +149,13 @@ body{font-family:'Inter',sans-serif;font-size:14px;background:var(--cream);color
 .month-nav button{background:none;border:none;cursor:pointer;color:var(--text3);padding:2px 5px;border-radius:4px}
 .month-nav button:hover{background:var(--cream2);color:var(--wine)}
 
+/* AUTOMAÇÕES */
+.ai-bar{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:12px;background:#f5f3ff;border:1px solid #ddd6fe;color:#4c1d95;border-radius:var(--r);padding:7px 12px;margin-bottom:12px}.ai-bar label{display:flex;gap:5px;align-items:center;cursor:pointer}.ai-bar input{width:auto}
+.msg-nb{background:#ef4444;color:#fff;border-radius:999px;padding:0 6px;font-size:10px;margin-left:4px}
+.msg-topo{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;background:#f0fdf4;border:1px solid #bbf7d0;color:#14532d;border-radius:var(--r);padding:9px 12px;margin-bottom:12px}.msg-topo input{padding:3px 6px;border:1px solid var(--border2);border-radius:6px}
+.msg-it{display:flex;gap:8px;align-items:center;padding:9px 16px;border-top:1px solid var(--border)}.msg-it b{font-size:13px;color:var(--wine2)}.msg-it span{font-size:12px;color:var(--text2)}.msg-it.urg{background:#fff7ed}.msg-it.feita{opacity:.6}
+.msg-prev{font-size:11.5px;color:var(--text3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}.msg-ok{font-size:11px;color:#15803d;white-space:nowrap}
+.fac-lista{border:1px solid var(--border);border-radius:var(--r);padding:6px 10px;max-height:240px;overflow:auto}
 /* PROTOCOLOS */
 .pt-painel{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
 .pt-kpi{background:var(--white);border:1px solid var(--border);border-left:4px solid var(--c);border-radius:var(--r);padding:10px 14px;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
@@ -603,7 +610,7 @@ mark.jp-mk{background:#fde68a;color:inherit;border-radius:2px;padding:0 1px}
     <div class="nav-item" onclick="switchTab('prazos',this)"><i class="ti ti-alarm"></i><span>Prazos</span><span class="nav-nb" id="nb-p"></span></div>
     <div class="nav-item" onclick="switchTab('protocolos',this)"><i class="ti ti-send"></i><span>Protocolos</span><span class="nav-nb" id="nb-pt"></span></div>
     <div class="nav-item" onclick="switchTab('intimacoes',this)"><i class="ti ti-bell"></i><span>Intimações</span><span class="nav-nb" id="nb-i"></span></div>
-    <div class="nav-item" onclick="switchTab('atendimentos',this)"><i class="ti ti-phone"></i><span>Atendimentos</span></div>
+    <div class="nav-item" onclick="switchTab('atendimentos',this)"><i class="ti ti-phone"></i><span>Atendimentos</span><span class="nav-nb" id="nb-at" title="Mensagens do dia"></span></div>
     <div class="nav-item" onclick="switchTab('horas',this)"><i class="ti ti-clock"></i><span>Horas</span></div>
     <div class="sidebar-divider"></div>
     <div class="sidebar-section">Escritório</div>
@@ -778,6 +785,11 @@ mark.jp-mk{background:#fde68a;color:inherit;border-radius:2px;padding:0 1px}
 <textarea id="ptt-txt" style="width:100%;min-height:170px;font-family:monospace;font-size:11.5px"></textarea>
 <div style="font-size:12px;margin-top:8px"><a href="#" onclick="event.preventDefault();ptTrocarRaiz()">Escolher outra pasta de clientes neste computador</a></div></div>
 <div class="mf"><button class="btn bo" onclick="ptTribSalvar(true)" style="margin-right:auto"><i class="ti ti-restore"></i> Valores originais</button><button class="btn bo" onclick="closeModal('mPtTrib')">Cancelar</button><button class="btn bp" onclick="ptTribSalvar()"><i class="ti ti-check"></i> Salvar</button></div>
+</div></div>
+<div id="mFaContr" class="overlay hidden" onclick="if(event.target.id==='mFaContr')closeModal('mFaContr')">
+<div class="modal" style="max-width:640px"><div class="mh"><h2 style="font-size:17px"><i class="ti ti-file-certificate"></i> <span id="mFaContrT">Documentos da contratação</span></h2><button class="btn bo bs" onclick="closeModal('mFaContr')" aria-label="Fechar"><i class="ti ti-x"></i></button></div>
+<div class="mb" id="fac-corpo"></div>
+<div class="mf"><button class="btn bo" onclick="closeModal('mFaContr')">Cancelar</button><button class="btn bp" id="fac-gerar" onclick="faContrGerar()"><i class="ti ti-file-export"></i> Gerar os marcados</button></div>
 </div></div>
 <div id="mE2Nomes" class="overlay hidden" onclick="if(event.target.id==='mE2Nomes')closeModal('mE2Nomes')">
 <div class="modal" style="max-width:520px"><div class="mh"><h2><i class="ti ti-users"></i> Renomear a equipe</h2><button class="btn bo bs" onclick="closeModal('mE2Nomes')" aria-label="Fechar"><i class="ti ti-x"></i></button></div>
@@ -1561,7 +1573,7 @@ function renderStats(){
     sc('ti-scale','rgba(21,128,61,.08)','Saldo',fmtM(rec-desp),fmtM(rec)+' / rec.',rec-desp>=0?'#15803d':'#dc2626');
   document.getElementById('nb-t').textContent=tp||'';document.getElementById('nb-t').style.display=tp?'':'none';
   document.getElementById('nb-i').textContent=ip||'';document.getElementById('nb-i').style.display=ip?'':'none';
-  document.getElementById('nb-p').textContent=pp||'';document.getElementById('nb-p').style.display=pp?'':'none';var _npt=document.getElementById('nb-pt');if(_npt){var _q=typeof ptPendentesQtd==='function'?ptPendentesQtd():0;_npt.textContent=_q||'';_npt.style.display=_q?'':'none';_npt.style.background=_q?'#ef4444':'';_npt.style.color=_q?'#fff':''}
+  document.getElementById('nb-p').textContent=pp||'';document.getElementById('nb-p').style.display=pp?'':'none';var _nat=document.getElementById('nb-at');if(_nat){var _qa=typeof msgQtdPendente==='function'?msgQtdPendente():0;_nat.textContent=_qa||'';_nat.style.display=_qa?'':'none'}var _npt=document.getElementById('nb-pt');if(_npt){var _q=typeof ptPendentesQtd==='function'?ptPendentesQtd():0;_npt.textContent=_q||'';_npt.style.display=_q?'':'none';_npt.style.background=_q?'#ef4444':'';_npt.style.color=_q?'#fff':''}
   // date
   document.getElementById('top-date').textContent=today.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long',year:'numeric'});
 }
@@ -2188,7 +2200,7 @@ function djenGarantirProcesso(r){
 }
 function djenCriarPrazo(intim){
   if(!intim.pz||prazos.some(function(x){return x.intimId===intim.id}))return;
-  prazos.unshift({id:uid(),procId:intim.procId||'',desc:(intim.tipoCom?intim.tipoCom+' — ':'')+'publicação DJEN'+(intim.numProc&&!intim.procId?' ('+intim.numProc+')':''),tipo:intim.pzTipo||'manifestacao',resp:intim.resp||'',pub:intim.dataPub||'',limite:intim.pz,alerta:3,obs:'Prazo estimado automaticamente. '+(intim.pzRegra||'')+' Confira no inteiro teor.',cumprido:false,intimId:intim.id,origem:'DJEN',estimado:true});
+  var _zNovo={id:uid(),procId:intim.procId||'',desc:(intim.tipoCom?intim.tipoCom+' — ':'')+'publicação DJEN'+(intim.numProc&&!intim.procId?' ('+intim.numProc+')':''),tipo:intim.pzTipo||'manifestacao',resp:intim.resp||'',pub:intim.dataPub||'',limite:intim.pz,alerta:3,obs:'Prazo estimado automaticamente. '+(intim.pzRegra||'')+' Confira no inteiro teor.',cumprido:false,intimId:intim.id,origem:'DJEN',estimado:true};prazos.unshift(_zNovo);try{autoIntimEncadear(intim,_zNovo)}catch(e){console.warn('automação da intimação',e)}
 }
 function djenAplicar(r){
   r.procId=djenGarantirProcesso(r);
@@ -2319,7 +2331,7 @@ var _intimFiltro='';
 function renderIntimacoes(){
   var tc=document.getElementById('tab-content');
   tc.innerHTML='<div class="page-header"><div class="page-title"><div class="page-icon"><i class="ti ti-bell"></i></div><h2>Intimações</h2></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn bg" onclick="openDjen()"><i class="ti ti-cloud-download"></i> Buscar no DJEN</button><button class="btn bp" onclick="openIntimModal()"><i class="ti ti-plus"></i> Nova intimação</button></div></div>'+
-    djenStatusHtml()+'<div class="toolbar"><div class="gt-search"><i class="ti ti-search"></i><input id="isq" placeholder="Buscar intimação..." oninput="renderIntimList()"></div>'+
+    djenStatusHtml()+autoIntimHtml()+'<div class="toolbar"><div class="gt-search"><i class="ti ti-search"></i><input id="isq" placeholder="Buscar intimação..." oninput="renderIntimList()"></div>'+
     '<select class="gt-select" id="ifst" onchange="renderIntimList()"><option value="">Todas</option><option value="recentes"'+(_intimFiltro==='recentes'?' selected':'')+'>Recentes (últimos 7 dias)</option><option value="pendente"'+(_intimFiltro==='pendente'?' selected':'')+'>Pendentes</option><option value="cumprida"'+(_intimFiltro==='cumprida'?' selected':'')+'>Cumpridas</option></select></div>'+
     '<div id="intim-list"></div>';
   renderIntimList();
@@ -2646,7 +2658,7 @@ var FA_ST={analise:{n:'Em análise',c:'#b45309'},contratou:{n:'Contratou',c:'#15
 var FA_CAMPOS=['nome','cpf','tel','data','modalidade','contraria','relato','renda','ajuiz','fortes','frageis','riscos','possib','estrategia','pendencias','status'];
 function faNova(){return{id:uid(),data:todayStr,modalidade:'Presencial',status:'analise',areas:[],perg:{},docs:{},datas:{},extra:{perg:[],docs:[]},cliId:'',procId:''}}
 function faSub(s){faSalvarJa();atSub=s;renderAtendimentos()}
-function atSubnavHtml(){return'<div class="kb-tabs" style="display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap"><button class="btn '+(atSub==='fichas'?'bp':'bo')+'" onclick="faSub(\'fichas\')"><i class="ti ti-clipboard-text"></i> Fichas de atendimento</button><button class="btn '+(atSub==='registro'?'bp':'bo')+'" onclick="faSub(\'registro\')"><i class="ti ti-phone"></i> Registro de contatos</button></div>'}
+function atSubnavHtml(){return'<div class="kb-tabs" style="display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap"><button class="btn '+(atSub==='fichas'?'bp':'bo')+'" onclick="faSub(\'fichas\')"><i class="ti ti-clipboard-text"></i> Fichas de atendimento</button><button class="btn '+(atSub==='registro'?'bp':'bo')+'" onclick="faSub(\'registro\')"><i class="ti ti-phone"></i> Registro de contatos</button><button class="btn '+(atSub==='msg'?'bp':'bo')+'" onclick="faSub(\'msg\')"><i class="ti ti-brand-whatsapp"></i> Mensagens do dia'+(function(){var q=msgQtdPendente();return q?' <span class="msg-nb">'+q+'</span>':''})()+'</button></div>'}
 function renderFichas(){
   var tc=document.getElementById('tab-content');
   tc.innerHTML='<div class="page-header"><div class="page-title"><div class="page-icon"><i class="ti ti-phone"></i></div><h2>Atendimentos</h2></div><button class="btn bp" onclick="faAbrir()"><i class="ti ti-plus"></i> Nova ficha</button></div>'+atSubnavHtml()+
@@ -2676,7 +2688,7 @@ function faRenderEd(){
     '<span id="fa-salvo" style="font-size:11px;color:var(--text3);width:100%">'+(f.atualizadoEm?'Salvo em '+new Date(f.atualizadoEm).toLocaleString('pt-BR').slice(0,17):'Ficha nova — salva sozinha quando tiver o nome.')+'</span></div></div>'+
   '<div class="fa-grid">'+
   '<div class="card fa-full"><div class="card-header"><h3>1. Cliente</h3><div style="display:flex;gap:6px;flex-wrap:wrap">'+
-     (c?'<button class="btn bo bs" onclick="abrirFichaCliente(\''+c.id+'\')"><i class="ti ti-user"></i> Ver cliente</button>':'<button class="btn bo bs" onclick="faCadastrarCliente()"><i class="ti ti-user-plus"></i> Cadastrar como cliente</button>')+
+     (c?'<button class="btn bg bs" onclick="faContrAbrir()" title="Contrato, procuração e declaração com os dados do cliente, nos seus modelos Word"><i class="ti ti-file-certificate"></i> Documentos da contratação</button><button class="btn bo bs" onclick="abrirFichaCliente(\''+c.id+'\')"><i class="ti ti-user"></i> Ver cliente</button>':'<button class="btn bo bs" onclick="faCadastrarCliente()"><i class="ti ti-user-plus"></i> Cadastrar como cliente</button>')+
      (p?'<button class="btn bo bs" onclick="openPanel(\''+p.id+'\')"><i class="ti ti-folder"></i> Ver processo</button>':'<button class="btn bo bs" onclick="faCriarProcesso()"><i class="ti ti-folder-plus"></i> Criar processo</button>')+
      '<button class="btn bo bs" onclick="faDocsPendentes()" title="Lança os documentos ainda não recebidos em Documentos pendentes do cliente"><i class="ti ti-files"></i> Documentos → cliente</button></div></div>'+
    '<div class="fg" style="padding:12px 16px">'+
@@ -2998,9 +3010,106 @@ function ptTribSalvar(padrao){if(padrao){delete cfg.ptTribunais}else{var l=docum
   if(!l.length){alert('Formato: id | nome | sistema | limite MB | máx. arquivos | média acima de MB | média máx MB/pág | ok ou confirmar | endereço | observação');return}cfg.ptTribunais=l}
   cfgSalvar('Limites dos tribunais salvos.');closeModal('mPtTrib');renderProtocolos()}
 function ptPendentesQtd(){return protocolos.filter(function(p){return p.status==='enviado'}).length}
+// ===================== AUTOMAÇÕES =====================
+// ---------- 1) documentos da contratação a partir da ficha de atendimento (usa os SEUS modelos Word) ----------
+var FA_CONTR_CATS=['Contrato','Procuração','Declaração'];
+var faContr={cli:null,ids:[]};
+function faContrAbrir(){faLer();var c=cliPorId(faCur.cliId);if(!c){alert('Ligue a ficha a um cliente primeiro (escolha o nome sugerido ou use "Cadastrar como cliente").');return}faGravar(true);
+  var l=modelosWord.slice().sort(function(a,b){var ia=FA_CONTR_CATS.indexOf(a.cat),ib=FA_CONTR_CATS.indexOf(b.cat);return(ia<0?9:ia)-(ib<0?9:ib)||a.nome.localeCompare(b.nome)});
+  faContr={cli:c.id,ids:l.filter(function(m){return FA_CONTR_CATS.indexOf(m.cat)>-1}).map(function(m){return m.id})};
+  var ps=procs.filter(function(p){return p.cliId===c.id||(cliDoProc(p)||{}).id===c.id});
+  document.getElementById('mFaContrT').textContent='Documentos da contratação — '+c.nome;
+  document.getElementById('fac-corpo').innerHTML=!l.length?'<div class="fw-falta"><b><i class="ti ti-alert-triangle"></i> Nenhum modelo Word cadastrado.</b> Envie seus modelos de contrato, procuração e declaração em <b>Minutas › Modelos Word</b>, com os campos {{CLIENTE}}, {{CPF}} etc.</div>':
+    (FA_CONTR_CATS.filter(function(k){return!l.some(function(m){return m.cat===k})}).map(function(k){return'<div style="font-size:12px;color:#b45309;margin-bottom:4px"><i class="ti ti-alert-triangle"></i> Não há modelo Word na categoria <b>'+k+'</b>.</div>'}).join(''))+
+    '<div class="fac-lista">'+l.map(function(m){return'<label class="fa-ck"><input type="checkbox" value="'+m.id+'"'+(faContr.ids.indexOf(m.id)>-1?' checked':'')+' onchange="faContrMarcar()"><span style="flex:1"><b>'+esc(m.nome)+'</b> <small style="color:var(--text3)">'+esc(m.cat)+'</small></span></label>'}).join('')+'</div>'+
+    '<div class="fg" style="margin-top:10px"><div class="fgr full"><label>Processo (opcional)</label><select id="fac-proc" onchange="faContrCampos()"><option value="">— sem processo —</option>'+ps.map(function(p){return'<option value="'+p.id+'"'+(faCur.procId===p.id?' selected':'')+'>'+esc((p.tipoAcao||p.area||'Processo')+(p.num?' — '+p.num:''))+'</option>'}).join('')+'</select></div></div>'+
+    '<div id="fac-campos"></div><label class="fa-ck" style="margin-top:8px"><input type="checkbox" id="fac-anexar" checked><span>Guardar cópia no cadastro do cliente (e no Drive, se conectado)</span></label>';
+  faContrCampos();openModal('mFaContr')}
+function faContrMarcar(){faContr.ids=[].slice.call(document.querySelectorAll('#fac-corpo .fac-lista input:checked')).map(function(i){return i.value});faContrCampos()}
+function faContrDados(){var c=cliPorId(faContr.cli),p=procs.filter(function(x){return x.id===(document.getElementById('fac-proc')||{}).value})[0];return wordDados(c,p)}
+function faContrCampos(){var box=document.getElementById('fac-campos');if(!box)return;var d=faContrDados(),falt={};
+  faContr.ids.forEach(function(id){var m=modelosWord.filter(function(x){return x.id===id})[0];(m&&m.campos||[]).forEach(function(k){if(k!=='QUALIFICACAO'&&(d[k]==null||!String(d[k]).trim()))falt[k]=1})});
+  var ks=Object.keys(falt);box.innerHTML=ks.length?'<div class="fw-falta" style="margin-top:10px"><b><i class="ti ti-forms"></i> Preencha o que o cadastro não tem</b> (vale para todos os documentos marcados):</div><div class="fg">'+ks.map(function(k){var def=WORD_CAMPOS.filter(function(x){return x[1]===k})[0];return'<div class="fgr"><label>'+esc(k)+(def?' <span style="font-weight:400;color:var(--text3)">— '+esc(def[2])+'</span>':'')+'</label><input data-fac="'+esc(k)+'"></div>'}).join('')+'</div>':''}
+function faContrGerar(){if(!faContr.ids.length){alert('Marque ao menos um documento.');return}var c=cliPorId(faContr.cli),p=procs.filter(function(x){return x.id===document.getElementById('fac-proc').value})[0],dig={};
+  document.querySelectorAll('#fac-campos input[data-fac]').forEach(function(i){if(i.value.trim())dig[i.dataset.fac]=i.value.trim()});
+  var dados=Object.assign(wordDados(c,p),dig),limpo={};Object.keys(dados).forEach(function(k){if(dados[k]!==''&&dados[k]!=null)limpo[k]=dados[k]});
+  var anexar=document.getElementById('fac-anexar').checked,bt=document.getElementById('fac-gerar'),gerados=0,brancos=0;bt.disabled=true;
+  wordLibs().then(function(){return faContr.ids.reduce(function(pr,id){return pr.then(function(){var m=modelosWord.filter(function(x){return x.id===id})[0];if(!m)return;
+    return wordArquivo(m).then(function(buf){var doc=wordNovoDoc(buf,function(part){if(part.module)return'';brancos++;return'________'});doc.render(limpo);
+      var blob=doc.getZip().generate({type:'blob',mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',compression:'DEFLATE'}),nome=(m.nome+' - '+c.nome).replace(/[\\/:*?"<>|]+/g,'-')+'.docx';
+      baixarBlob(blob,nome);if(anexar)wordAnexar(c.id,blob,nome);gerados++;return new Promise(function(r){setTimeout(r,400)})})})},Promise.resolve())})
+  .then(function(){bt.disabled=false;closeModal('mFaContr');toast(gerados+' documento(s) gerado(s) para '+esc(c.nome)+(brancos?' — '+brancos+' campo(s) ficaram em branco ("________")':'')+'. Confira antes de mandar assinar.',brancos?'warn':'ok')})
+  .catch(function(e){bt.disabled=false;alert('Não foi possível gerar: '+(typeof wordErroTexto==='function'?wordErroTexto(e):e))})}
+
+// ---------- 2) intimação → prazo → tarefa + protocolo "A preparar" ----------
+function autoIntimCfg(){var a=cfg.autoIntim||{};return{tarefa:a.tarefa!==false,protocolo:a.protocolo!==false}}
+function autoIntimSalvar(){cfg.autoIntim={tarefa:document.getElementById('ai-tar').checked,protocolo:document.getElementById('ai-pt').checked};cfgSalvar('Automação das intimações salva.')}
+function autoIntimHtml(){var a=autoIntimCfg();return'<div class="ai-bar"><i class="ti ti-bolt"></i> Quando a intimação gerar prazo, criar sozinho: <label><input type="checkbox" id="ai-tar"'+(a.tarefa?' checked':'')+' onchange="autoIntimSalvar()"> tarefa para o responsável</label><label><input type="checkbox" id="ai-pt"'+(a.protocolo?' checked':'')+' onchange="autoIntimSalvar()"> protocolo "A preparar"</label></div>'}
+function ptTipoDeTexto(t){t=normTxt(t||'');if(/contrarraz/.test(t))return'Contrarrazões';if(/embargos de declarac/.test(t))return'Manifestação';if(/replica|impugnar a contestacao|impugnacao a contestacao|sobre a contestacao/.test(t))return'Réplica';if(/contestar|apresentar contestacao|apresente contestacao|citad/.test(t))return'Contestação';if(/recurso|apelac|recorrer/.test(t))return'Recurso';return'Manifestação'}
+function autoIntimEncadear(intim,z){
+  if(!z||!intim||!intim.procId)return;var a=autoIntimCfg(),p=procs.filter(function(x){return x.id===intim.procId})[0];if(!p)return;
+  var tipo=ptTipoDeTexto((intim.teor||'')+' '+(intim.tipoCom||'')),resp=intim.resp||p.resp||'';
+  if(a.tarefa&&!tarefas.some(function(t){return t.intimId===intim.id})){var ant=addDays(z.limite,-1),prz=ant>todayStr?ant:z.limite;
+    tarefas.unshift({id:uid(),titulo:'Elaborar '+tipo.toLowerCase()+' — '+(p.cli||''),procId:p.id,resp:resp,prazo:prz,prior:'alta',obs:'Criada automaticamente pela intimação disponibilizada em '+fmt(intim.data)+'. Prazo (estimado): '+fmt(z.limite)+'. Confira no inteiro teor.',done:false,intimId:intim.id,origem:'intimacao'})}
+  if(a.protocolo&&typeof protocolos!=='undefined'&&!protocolos.some(function(x){return x.prazoId===z.id})){
+    protocolos.unshift({id:uid(),procId:p.id,cliId:p.cliId||((cliPorNome(p.cli)||{}).id)||'',cli:p.cli||'',trib:(typeof ptTribDoProc==='function'&&ptTribDoProc(p))||ptTribDoIntim(intim)||'tjgo',tipo:tipo,prazoId:z.id,prazo:z.limite,status:'preparar',arquivos:[],conf:{},campos:{},recibo:null,criadoEm:new Date().toISOString(),por:'automático (intimação)',origem:'intimacao'})}
+}
+function ptTribDoIntim(i){var t=normTxt((i.portal||'')+' '+(i.numProc||''));if(/trt ?18|\.5\.18\./.test(t))return'trt18';if(/trf ?1|\.4\.01\./.test(t))return'trf1';if(/tjmg|\.8\.13\./.test(t))return'tjmg';if(/tjgo|\.8\.09\./.test(t))return'tjgo';return''}
+
+// ---------- 3) central de mensagens do dia (WhatsApp com um clique) ----------
+var msgLog=ld('jur_msg',[]);
+STORE.jur_msg=[function(){return msgLog},function(v){msgLog=v}];
+NOME_LISTA.jur_msg='mensagens enviadas';
+function msgFeita(ch){return msgLog.some(function(m){return m.ch===ch})}
+function msgMarcar(ch){if(!msgFeita(ch)){msgLog.unshift({id:uid(),ch:ch,em:new Date().toISOString(),por:sbUser?sbUser.email:''});msgLog=msgLog.slice(0,600);saveAll()}}
+function msgCliDeProc(pid){var p=procs.filter(function(x){return x.id===pid})[0];return p?cliDoProc(p)||cliPorNome(p.cli):null}
+function msgItens(){
+  var e=escritorio(),it=[],am=addDays(todayStr,1),dDoc=(cfg.msgDiasDocs||7);
+  // véspera (e dia) de audiência ou perícia
+  prazos.filter(function(z){return(z.tipo==='audiencia'||z.tipo==='pericia')&&!z.cumprido&&(z.limite===am||z.limite===todayStr)}).forEach(function(z){
+    var c=cliPorId(z.cliId)||msgCliDeProc(z.procId);if(!c)return;var per=z.tipo==='pericia',quando=z.limite===todayStr?'hoje':'amanhã ('+fmt(z.limite)+')';
+    var t='Olá, '+primeiroNome(c.nome)+'! Aqui é do escritório '+e.nome+'.\n\nLembrete: '+quando+(z.hora?', às '+z.hora:'')+', você tem '+(per?(typeof periciaNome==='function'?periciaNome(z).toLowerCase():'perícia'):'audiência'+(z.desc&&!/^audi[eê]ncia/i.test(z.desc)?' ('+z.desc+')':''))+'.'+(z.local?'\n📍 Local: '+z.local:'')+'\n\n'+
+      (per?'Leve documento com foto e todos os laudos, exames, receitas e atestados que tiver. Chegue com 30 minutos de antecedência e responda ao perito com calma e sinceridade.':'Leve documento com foto. Chegue com 30 minutos de antecedência'+(z.local&&/virtual|link|online|zoom|teams|meet/i.test(z.local)?' (ou entre no link 10 minutos antes, em local silencioso)':'')+'. Se tiver testemunhas combinadas, confirme com elas.')+
+      '\n\nQualquer dúvida, estamos à disposição.\n'+e.advogado+' — '+e.oab;
+    it.push({ch:'ev-'+z.id+'-'+z.limite,grupo:per?'Perícias':'Audiências',ic:per?'stethoscope':'gavel',cli:c,tit:(per?'Perícia ':'Audiência ')+quando+(z.hora?' às '+z.hora:''),msg:t,urg:z.limite===todayStr})});
+  // documentos pendentes há mais de X dias
+  var porCli={};docsPendentes.filter(function(d){return d.status==='pendente'&&d.cliId&&String(d.criadoEm||'').slice(0,10)<=addDays(todayStr,-dDoc)}).forEach(function(d){(porCli[d.cliId]=porCli[d.cliId]||[]).push(d)});
+  Object.keys(porCli).forEach(function(cid){var c=cliPorId(cid);if(!c)return;var l=porCli[cid];
+    it.push({ch:'doc-'+cid+'-'+todayStr,grupo:'Documentos pendentes',ic:'files',cli:c,tit:l.length+' documento(s) pendente(s) há mais de '+dDoc+' dias',msg:'Olá, '+primeiroNome(c.nome)+'! Tudo bem? Aqui é do escritório '+e.nome+'.\n\nPara darmos andamento ao seu caso, ainda precisamos de:\n'+l.map(function(d){return'• '+d.nome}).join('\n')+'\n\nPode enviar foto legível por aqui mesmo. Se tiver dificuldade para conseguir algum, nos avise que ajudamos.\n\n'+e.advogado+' — '+e.oab})});
+  // parcelas vencidas (usa a mensagem de cobrança que já existe)
+  var pc={};parcs.filter(function(x){return x.venc&&x.venc<todayStr&&parcRest(x)>0}).forEach(function(x){var c=parcContexto(x).cli;if(c&&c.id)(pc[c.id]=pc[c.id]||[]).push(x)});
+  Object.keys(pc).forEach(function(cid){var c=cliPorId(cid),l=pc[cid];if(!c)return;var tot=l.reduce(function(s,x){return s+parcRest(x)},0);
+    it.push({ch:'parc-'+cid+'-'+todayStr,grupo:'Honorários vencidos',ic:'cash',cli:c,tit:l.length+' parcela(s) em aberto · '+fmtM(tot),msg:msgCobranca(l,c),parcIds:l.map(function(x){return x.id})})});
+  // protocolo feito (últimos 3 dias)
+  if(typeof protocolos!=='undefined')protocolos.filter(function(p){return p.status==='protocolado'&&p.recibo&&p.recibo.data>=addDays(todayStr,-3)}).forEach(function(p){var c=cliPorId(p.cliId)||cliPorNome(p.cli);if(!c)return;var pr=procs.filter(function(x){return x.id===p.procId})[0]||{};
+    it.push({ch:'pt-'+p.id,grupo:'Protocolos feitos',ic:'send',cli:c,tit:p.tipo+' protocolada'+(p.recibo.numero?' · nº '+p.recibo.numero:''),msg:'Olá, '+primeiroNome(c.nome)+'! Boa notícia: '+(p.tipo==='Petição inicial'?'sua ação foi protocolada':'protocolamos '+(/^[AEIOU]/i.test(p.tipo)?'a ':'a ')+p.tipo.toLowerCase()+' no seu processo')+' no '+ptTrib(p.trib).nome+' em '+fmt(p.recibo.data)+'.'+(pr.num?'\nProcesso nº '+pr.num+'.':'')+(p.recibo.numero?'\nProtocolo nº '+p.recibo.numero+'.':'')+'\n\nAgora aguardamos o andamento e avisamos assim que houver novidade.\n\n'+e.advogado+' — '+e.oab})});
+  // aniversários de hoje
+  clientes.filter(function(c){return c.aniv&&String(c.aniv).slice(5,10)===todayStr.slice(5,10)}).forEach(function(c){
+    it.push({ch:'aniv-'+c.id+'-'+todayStr.slice(0,4),grupo:'Aniversários',ic:'cake',cli:c,tit:'Aniversário hoje',msg:'Olá, '+primeiroNome(c.nome)+'! 🎉\n\nToda a equipe do escritório '+e.nome+' deseja um feliz aniversário! Muita saúde, paz e conquistas.\n\nUm abraço,\n'+e.advogado})});
+  // resumo semanal (clientes com movimentação nos últimos 7 dias)
+  var mov={};ands.filter(function(a){return a.data>=addDays(todayStr,-6)&&a.data<=todayStr}).forEach(function(a){var c=msgCliDeProc(a.procId);if(c&&c.id)mov[c.id]=c});
+  Object.keys(mov).forEach(function(cid){var c=mov[cid];it.push({ch:'sem-'+cid+'-'+e2SemanaIni(),grupo:'Resumo da semana',ic:'calendar-stats',cli:c,tit:'Houve movimentação nos últimos 7 dias',msgFn:function(){return typeof rsClienteTexto==='function'?rsClienteTexto(c.nome,c.id,todayStr):''}})});
+  return it;
+}
+function msgTxt(m){if(m.msg==null)m.msg=m.msgFn?m.msgFn():'';return m.msg}
+var MSG_ORDEM=['Audiências','Perícias','Protocolos feitos','Documentos pendentes','Honorários vencidos','Aniversários','Resumo da semana'];
+function msgQtdPendente(){try{return msgItens().filter(function(m){return!msgFeita(m.ch)&&m.cli.tel}).length}catch(e){return 0}}
+function renderMensagens(){
+  var tc=document.getElementById('tab-content'),l=msgItens(),grupos={};l.forEach(function(m){(grupos[m.grupo]=grupos[m.grupo]||[]).push(m)});window._msgL=l;
+  var pend=l.filter(function(m){return!msgFeita(m.ch)}).length;
+  tc.innerHTML='<div class="page-header"><div class="page-title"><div class="page-icon"><i class="ti ti-phone"></i></div><h2>Atendimentos</h2></div></div>'+atSubnavHtml()+
+    '<div class="msg-topo"><b>'+pend+'</b> mensagem(ns) para hoje · cada uma abre pronta no WhatsApp; o envio é seu. <span style="flex:1"></span>Documentos pendentes há mais de <input type="number" min="1" max="60" value="'+(cfg.msgDiasDocs||7)+'" style="width:52px" onchange="cfg.msgDiasDocs=Math.max(1,+this.value||7);cfgSalvar();renderMensagens()"> dias</div>'+
+    (l.length?MSG_ORDEM.filter(function(g){return grupos[g]}).map(function(g){return'<div class="card" style="margin-bottom:12px"><div class="card-header"><h3><i class="ti ti-'+grupos[g][0].ic+'"></i> '+g+' <span style="font-weight:400;color:var(--text3);font-size:12px">('+grupos[g].length+')</span></h3></div>'+
+      grupos[g].map(function(m){var i=l.indexOf(m),feita=msgFeita(m.ch);return'<div class="msg-it'+(feita?' feita':'')+(m.urg?' urg':'')+'"><div style="flex:1;min-width:0"><b>'+esc(m.cli.nome)+'</b> <span>'+esc(m.tit)+'</span><div class="msg-prev">'+esc(String(msgTxt(m)).replace(/\s+/g,' ').slice(0,150))+'…</div></div>'+
+        (m.cli.tel?'<button class="btn '+(feita?'bo':'bp')+' bs" onclick="msgEnviar('+i+')"><i class="ti ti-brand-whatsapp"></i> '+(feita?'Enviar de novo':'WhatsApp')+'</button>':'<span style="font-size:11px;color:#b91c1c">sem telefone</span>')+
+        '<button class="btn bo bs" title="Copiar a mensagem" onclick="msgCopiar('+i+')"><i class="ti ti-copy"></i></button>'+(feita?'<span class="msg-ok"><i class="ti ti-check"></i> enviada</span>':'<button class="btn bo bs" title="Marcar como feita sem enviar" onclick="msgMarcar(window._msgL['+i+'].ch);renderMensagens()"><i class="ti ti-check"></i></button>')+'</div>'}).join('')+'</div>'}).join(''):'<div class="card"><div class="empty" style="padding:28px"><i class="ti ti-mood-smile"></i>Nenhuma mensagem para hoje.</div></div>');
+}
+function msgEnviar(i){var m=window._msgL[i];if(!m)return;if(m.parcIds){m.parcIds.forEach(function(id){var x=parcs.filter(function(p){return p.id===id})[0];if(x)x.cobradoEm=new Date().toISOString()})}msgMarcar(m.ch);abrirWhats(m.cli.tel,msgTxt(m));renderMensagens()}
+function msgCopiar(i){var m=window._msgL[i];if(!m)return;var t=msgTxt(m);if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){toast('Mensagem copiada.','ok')});else prompt('Copie:',t)}
 // ATENDIMENTOS
 function renderAtendimentos(){
   if(atSub==='fichas'){renderFichas();return}
+  if(atSub==='msg'){renderMensagens();return}
   var tc=document.getElementById('tab-content');
   tc.innerHTML='<div class="page-header"><div class="page-title"><div class="page-icon"><i class="ti ti-phone"></i></div><h2>Atendimentos</h2></div><button class="btn bp" onclick="openAtendModal()"><i class="ti ti-plus"></i> Registrar contato</button></div>'+atSubnavHtml()+
     '<div class="toolbar"><select class="gt-select" id="atfsq" onchange="renderAtList()"><option value="">Todos os tipos</option><option>Ligação</option><option>Reunião presencial</option><option>WhatsApp</option><option>E-mail</option><option>Videoconferência</option></select></div>'+
