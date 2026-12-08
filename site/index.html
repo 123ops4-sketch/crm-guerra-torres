@@ -3043,7 +3043,7 @@ function faContrCampos(){var box=document.getElementById('fac-campos');if(!box)r
   var ks=Object.keys(falt),sug={OBJETO:faCur&&faCur.contraria?'propositura e acompanhamento de ação em face de '+faCur.contraria:'',PESSOA_AUTORIZADA:'NINGUÉM'};
   box.innerHTML=ks.length?'<div class="fw-falta" style="margin-top:10px"><b><i class="ti ti-forms"></i> Preencha o que o cadastro não tem</b> (vale para todos os documentos marcados). O que ficar em branco sai como "________" no Word.</div><div class="fg">'+ks.map(function(k){var fd=FA_CAMPO_DESC[k],def=WORD_CAMPOS.filter(function(x){return x[1]===k})[0];return'<div class="fgr'+(k==='OBJETO'?' full':'')+'"><label>'+esc(fd?fd[0]:k)+(fd||def?' <span style="font-weight:400;color:var(--text3)">— '+esc(fd?fd[1]:def[2])+'</span>':'')+'</label>'+(k==='OBJETO'?'<textarea data-fac="OBJETO" rows="2">'+esc(sug.OBJETO)+'</textarea>':'<input data-fac="'+esc(k)+'" value="'+esc(sug[k]||'')+'">')+'</div>'}).join('')+'</div>':''}
 function faContrGerar(){if(!faContr.ids.length){alert('Marque ao menos um documento.');return}var c=cliPorId(faContr.cli),p=procs.filter(function(x){return x.id===document.getElementById('fac-proc').value})[0],dig={};
-  document.querySelectorAll('#fac-campos [data-fac]').forEach(function(i){if(i.value.trim())dig[i.dataset.fac]=i.value.trim()});var LINHA='______________________________________________';['ACAO','OBJETO'].forEach(function(k){if(!dig[k]&&!(wordDados(c,p)[k]))dig[k]=LINHA});if(dig.HONORARIOS){var hv=lerValorBR(dig.HONORARIOS.replace(/r\$\s*/i,''));if(hv){dig.HONORARIOS=fmtM(hv);dig.HONORARIOS_EXTENSO=valorExtenso(hv)}}['PERCENTUAL_EXITO','PERCENTUAL_PARCELAS'].forEach(function(k){if(dig[k])dig[k]=dig[k].replace(/\s*%$/,'')});
+  document.querySelectorAll('#fac-campos [data-fac]').forEach(function(i){if(i.value.trim())dig[i.dataset.fac]=i.value.trim()});var LINHA='________________________________';['ACAO','OBJETO'].forEach(function(k){if(!dig[k]&&!(wordDados(c,p)[k]))dig[k]=LINHA});if(dig.HONORARIOS){var hv=lerValorBR(dig.HONORARIOS.replace(/r\$\s*/i,''));if(hv){dig.HONORARIOS=fmtM(hv);dig.HONORARIOS_EXTENSO=valorExtenso(hv)}}['PERCENTUAL_EXITO','PERCENTUAL_PARCELAS'].forEach(function(k){if(dig[k])dig[k]=dig[k].replace(/\s*%$/,'')});
   var dados=Object.assign(wordDados(c,p),dig),limpo={};Object.keys(dados).forEach(function(k){if(dados[k]!==''&&dados[k]!=null)limpo[k]=dados[k]});
   var anexar=document.getElementById('fac-anexar').checked,bt=document.getElementById('fac-gerar'),gerados=0,brancos=0;bt.disabled=true;
   wordLibs().then(function(){return faContr.ids.reduce(function(pr,id){return pr.then(function(){var m=faModelos().filter(function(x){return x.id===id})[0];if(!m)return;
@@ -3268,9 +3268,7 @@ function mnGerarDocumento(){
     corpo='PROCURAÇÃO\n\n'+
       'OUTORGANTE: Eu, '+c.nome+', '+qualif+', nomeio e constituo como meu(minha) bastante procurador(a) o(a) advogado(a) abaixo qualificado(a):\n\n'+
       'OUTORGADOS: '+GT_OUTORGADOS+'\n\n'+
-      'AÇÃO: ______________________________________________\n\n'+
-      'OBJETO: '+(objeto||'______________________________________________')+'\n\n'+
-      'PODERES: '+poderes+'\n\n'+
+      'PODERES: '+poderes+' Os poderes ora outorgados destinam-se, em especial, à seguinte ação: ________________________________, que tem por objeto '+(objeto||'________________________________')+'.\n\n'+
       'Prezado(a) cliente, por meio deste documento de procuração você está concedendo poderes específicos para Paulo Henrique Braga Torres, OAB/GO 53.087, e Allane Ferreira Guerra, OAB/GO 72.570, representarem seus interesses perante quaisquer Juízos, Tribunais, Repartições Públicas Federais, Estaduais e Municipais, Autarquias, Sociedades de Economia Mista, Empresas Públicas e Privadas.\n\n'+
       cidade+', '+dataStr+'.\n\n\n_________________________________________\n'+c.nome+'\n'+docLabel+' nº '+(c.doc||'—');
   }else{
