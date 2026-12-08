@@ -149,6 +149,24 @@ body{font-family:'Inter',sans-serif;font-size:14px;background:var(--cream);color
 .month-nav button{background:none;border:none;cursor:pointer;color:var(--text3);padding:2px 5px;border-radius:4px}
 .month-nav button:hover{background:var(--cream2);color:var(--wine)}
 
+/* PROTOCOLOS */
+.pt-painel{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.pt-kpi{background:var(--white);border:1px solid var(--border);border-left:4px solid var(--c);border-radius:var(--r);padding:10px 14px;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.pt-kpi span{font-size:12px;color:var(--text2);font-weight:600}.pt-kpi b{font-size:22px;color:var(--c)}.pt-kpi.on{background:var(--cream);box-shadow:0 0 0 2px var(--c)}
+.pt-ed{margin-bottom:16px}.pt-trib-info{margin:0 16px 10px;font-size:12px;background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;border-radius:var(--r);padding:7px 10px}.pt-trib-info.conf{background:#fffbeb;border-color:#fcd34d;color:#78350f}
+.pt-sec{margin:0 16px 12px;border:1px solid var(--border);border-radius:var(--r);padding:10px 12px}.pt-sec-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:13px}.pt-sec-h b{color:var(--wine2);text-transform:uppercase;font-size:11.5px;letter-spacing:.05em}.pt-sec-h span{font-size:11.5px;color:var(--text3)}
+.pt-drop{border:2px dashed var(--border2);border-radius:var(--r);padding:14px;text-align:center;font-size:13px;color:var(--text2);background:var(--cream)}.pt-drop.on{border-color:var(--wine);background:#fdf2f4}.pt-drop i{font-size:18px;vertical-align:middle}.pt-drop span{color:var(--text3);margin:0 4px}
+.pt-lista-arq{margin-top:8px}.pt-arq{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--border)}
+.pt-ord{display:flex;flex-direction:column;align-items:center;font-size:11px;font-weight:700;color:var(--wine2);min-width:26px}.pt-ord button{border:0;background:none;cursor:pointer;color:var(--text3);font-size:10px;padding:0;line-height:1.2}.pt-ord button:disabled{opacity:.25;cursor:default}
+.pt-desc{width:100%;font-weight:600;font-size:13px;border:1px solid transparent;border-radius:6px;padding:3px 6px;background:transparent}.pt-desc:hover,.pt-desc:focus{border-color:var(--border2);background:var(--white)}
+.pt-meta{font-size:11px;color:var(--text3);padding:0 6px}.pt-av{display:inline-block;font-size:11px;margin:4px 6px 0 6px;padding:2px 8px;border-radius:999px;background:#eef2ff;color:#3730a3}.pt-av.div{background:#fffbeb;color:#92400e}.pt-av.assin{background:#fef2f2;color:#991b1b}
+.pt-partes{display:flex;flex-wrap:wrap;gap:6px;margin:6px}.pt-partes span{font-size:11px;background:#f0fdf4;color:#166534;border:1px solid #bbf7d0;border-radius:6px;padding:2px 7px}.pt-partes span.ruim{background:#fef2f2;color:#991b1b;border-color:#fecaca}
+.pt-ck{display:flex;align-items:center;gap:8px;font-size:13px;padding:3px 0;color:#991b1b;cursor:pointer}.pt-ck.ok{color:#166534}.pt-ck input{width:auto}.pt-ck small{font-size:10.5px;color:var(--text3)}
+.pt-copiar{display:flex;flex-wrap:wrap;gap:8px}.pt-copiar>button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;border:1px solid var(--border2);background:var(--white);border-radius:var(--r);padding:6px 10px;cursor:pointer;font-size:12.5px;max-width:280px;text-align:left}
+.pt-copiar small{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.04em}.pt-copiar .copiado{border-color:#15803d;background:#f0fdf4}
+.pt-cpin{display:flex;align-items:flex-end;gap:4px;border:1px solid var(--border2);border-radius:var(--r);padding:4px 6px 4px 10px;background:var(--white);flex-wrap:wrap}.pt-cpin small{width:100%}.pt-cpin input{border:0;padding:2px 0;font-size:12.5px;min-width:150px;outline:none}.pt-cpin button{border:0;background:none;cursor:pointer;color:var(--wine2)}
+.pt-rodape{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 16px 14px;border-top:1px solid var(--border)}.pt-recibo{margin:0 16px 14px;font-size:12.5px;background:#f0fdf4;border:1px solid #bbf7d0;color:#166534;border-radius:var(--r);padding:8px 10px}
+@media(max-width:800px){.pt-painel{grid-template-columns:repeat(2,1fr)}}
 /* ATENDIMENTO */
 .fa-wrap{display:grid;grid-template-columns:270px 1fr;gap:16px;align-items:start}
 .fa-side{position:sticky;top:12px;max-height:calc(100vh - 40px);overflow:auto}
@@ -583,6 +601,7 @@ mark.jp-mk{background:#fde68a;color:inherit;border-radius:2px;padding:0 1px}
     <div class="nav-item" onclick="switchTab('tarefas',this)"><i class="ti ti-checklist"></i><span>Tarefas</span><span class="nav-nb" id="nb-t"></span></div>
     <div class="nav-item" onclick="switchTab('kanban',this)"><i class="ti ti-layout-kanban"></i><span>Quadros</span></div>
     <div class="nav-item" onclick="switchTab('prazos',this)"><i class="ti ti-alarm"></i><span>Prazos</span><span class="nav-nb" id="nb-p"></span></div>
+    <div class="nav-item" onclick="switchTab('protocolos',this)"><i class="ti ti-send"></i><span>Protocolos</span><span class="nav-nb" id="nb-pt"></span></div>
     <div class="nav-item" onclick="switchTab('intimacoes',this)"><i class="ti ti-bell"></i><span>Intimações</span><span class="nav-nb" id="nb-i"></span></div>
     <div class="nav-item" onclick="switchTab('atendimentos',this)"><i class="ti ti-phone"></i><span>Atendimentos</span></div>
     <div class="nav-item" onclick="switchTab('horas',this)"><i class="ti ti-clock"></i><span>Horas</span></div>
@@ -752,6 +771,13 @@ mark.jp-mk{background:#fde68a;color:inherit;border-radius:2px;padding:0 1px}
 <div class="mb"><div style="font-size:12px;color:var(--text3);margin-bottom:8px">Um filtro por linha: <b>Nome | consulta</b>. A consulta usa a mesma busca do Gmail — ex.: <code>from:inss.gov.br newer_than:60d</code>, <code>subject:exigência</code>, <code>"Meu INSS"</code>, <code>has:attachment</code>.</div>
 <textarea id="gmf-txt" style="width:100%;min-height:150px;font-family:monospace;font-size:12px"></textarea></div>
 <div class="mf"><button class="btn bo" onclick="gmFiltrosSalvar(true)" style="margin-right:auto"><i class="ti ti-restore"></i> Filtros originais</button><button class="btn bo" onclick="closeModal('mGmFiltros')">Cancelar</button><button class="btn bp" onclick="gmFiltrosSalvar()"><i class="ti ti-check"></i> Salvar</button></div>
+</div></div>
+<div id="mPtTrib" class="overlay hidden" onclick="if(event.target.id==='mPtTrib')closeModal('mPtTrib')">
+<div class="modal" style="max-width:860px"><div class="mh"><h2><i class="ti ti-adjustments"></i> Limites dos tribunais</h2><button class="btn bo bs" onclick="closeModal('mPtTrib')" aria-label="Fechar"><i class="ti ti-x"></i></button></div>
+<div class="mb"><div style="font-size:12px;color:var(--text3);margin-bottom:8px">Um tribunal por linha: <b>id | nome | sistema | limite em MB | máx. de arquivos (0 = sem) | média: acima de MB | média máx. MB/página | ok ou confirmar | endereço | observação</b>. Confira sempre no manual oficial do tribunal.</div>
+<textarea id="ptt-txt" style="width:100%;min-height:170px;font-family:monospace;font-size:11.5px"></textarea>
+<div style="font-size:12px;margin-top:8px"><a href="#" onclick="event.preventDefault();ptTrocarRaiz()">Escolher outra pasta de clientes neste computador</a></div></div>
+<div class="mf"><button class="btn bo" onclick="ptTribSalvar(true)" style="margin-right:auto"><i class="ti ti-restore"></i> Valores originais</button><button class="btn bo" onclick="closeModal('mPtTrib')">Cancelar</button><button class="btn bp" onclick="ptTribSalvar()"><i class="ti ti-check"></i> Salvar</button></div>
 </div></div>
 <div id="mE2Nomes" class="overlay hidden" onclick="if(event.target.id==='mE2Nomes')closeModal('mE2Nomes')">
 <div class="modal" style="max-width:520px"><div class="mh"><h2><i class="ti ti-users"></i> Renomear a equipe</h2><button class="btn bo bs" onclick="closeModal('mE2Nomes')" aria-label="Fechar"><i class="ti ti-x"></i></button></div>
@@ -1535,7 +1561,7 @@ function renderStats(){
     sc('ti-scale','rgba(21,128,61,.08)','Saldo',fmtM(rec-desp),fmtM(rec)+' / rec.',rec-desp>=0?'#15803d':'#dc2626');
   document.getElementById('nb-t').textContent=tp||'';document.getElementById('nb-t').style.display=tp?'':'none';
   document.getElementById('nb-i').textContent=ip||'';document.getElementById('nb-i').style.display=ip?'':'none';
-  document.getElementById('nb-p').textContent=pp||'';document.getElementById('nb-p').style.display=pp?'':'none';
+  document.getElementById('nb-p').textContent=pp||'';document.getElementById('nb-p').style.display=pp?'':'none';var _npt=document.getElementById('nb-pt');if(_npt){var _q=typeof ptPendentesQtd==='function'?ptPendentesQtd():0;_npt.textContent=_q||'';_npt.style.display=_q?'':'none';_npt.style.background=_q?'#ef4444':'';_npt.style.color=_q?'#fff':''}
   // date
   document.getElementById('top-date').textContent=today.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long',year:'numeric'});
 }
@@ -2768,6 +2794,210 @@ function faDocsPendentes(){faLer();var cl=cliPorId(faCur.cliId);if(!cl){alert('C
   var d=faPend('docs',false),ja=docsPendentes.filter(function(x){return x.cliId===cl.id&&x.status==='pendente'}).map(function(x){return normTxt(x.nome)}),n=0;
   d.forEach(function(nome){if(ja.indexOf(normTxt(nome))>-1)return;docsPendentes.unshift({id:uid(),cliId:cl.id,procId:faCur.procId||'',nome:nome,status:'pendente',criadoEm:new Date().toISOString(),origem:'ficha'});n++});
   saveAll();toast(n?n+' documento(s) lançados em Documentos pendentes de '+esc(cl.nome)+'.':'Os documentos já estavam na lista de pendentes.','ok')}
+// ===================== PROTOCOLOS (Protocolo Pronto) — da peça pronta ao recibo arquivado =====================
+// Os PDFs são preparados no próprio navegador e não sobem para o CRM: aqui ficam só os dados do protocolo.
+var protocolos=ld('jur_pt',[]);
+STORE.jur_pt=[function(){return protocolos},function(v){protocolos=v}];
+NOME_LISTA.jur_pt='protocolos';
+var PT_MB=1024*1024;
+var PT_TRIB_PADRAO=[
+  {id:'tjgo',nome:'TJGO',sistema:'Projudi',limite:12,maxArq:0,mediaAcima:4,mediaMax:2,url:'https://projudi.tjgo.jus.br/',sit:'Conforme seu levantamento (ago/2026): até 12 MB; entre 4 e 12 MB, média de até 2 MB por página.'},
+  {id:'trt18',nome:'TRT18',sistema:'PJe',limite:10,maxArq:0,url:'https://pje.trt18.jus.br/pjekz/',sit:'A CONFIRMAR: manual antigo do TRT18 fala em 1,5 MB; o TRT1 informa 10 MB.',confirmar:true},
+  {id:'trf1',nome:'TRF1',sistema:'PJe',limite:20,maxArq:40,url:'https://pje1g.trf1.jus.br/pje/login.seam',sit:'Até 20 MB e 40 arquivos por peticionamento.'},
+  {id:'tjmg',nome:'TJMG',sistema:'PJe / eproc',limite:1.5,maxArq:0,url:'https://pje.tjmg.jus.br/pje/login.seam',sit:'A CONFIRMAR: orientação de fev/2026 fala em 1,5 MB e o manual em 3 MB (PJe); eproc sem limite localizado. Usando 1,5 MB por segurança.',confirmar:true}
+];
+var PT_TIPOS=['Petição inicial','Contestação','Réplica','Manifestação','Recurso','Contrarrazões','Embargos de declaração','Juntada de documentos','Outro'];
+var PT_ST={preparar:{n:'A preparar',c:'#b45309'},pronto:{n:'Pronto',c:'#2563eb'},enviado:{n:'Sem recibo',c:'#b91c1c'},protocolado:{n:'Protocolado',c:'#15803d'}};
+var ptCur=null,ptMem={},ptFiltro='',ptOcupado=false;
+function ptTribs(){var l=cfg.ptTribunais;return Array.isArray(l)&&l.length?l:PT_TRIB_PADRAO}
+function ptTrib(id){return ptTribs().filter(function(t){return t.id===id})[0]||ptTribs()[0]}
+function ptNovo(){return{id:uid(),procId:'',cliId:'',cli:'',trib:'tjgo',tipo:'Petição inicial',prazoId:'',prazo:'',status:'preparar',arquivos:[],conf:{},campos:{},recibo:null,criadoEm:new Date().toISOString(),por:sbUser?sbUser.email:''}}
+function ptTam(b){return b>=PT_MB?(Math.round(b/PT_MB*10)/10).toString().replace('.',',')+' MB':Math.max(1,Math.round(b/1024))+' KB'}
+function ptSalvar(){if(!ptCur)return;var i=protocolos.findIndex(function(x){return x.id===ptCur.id}),cp=JSON.parse(JSON.stringify(ptCur));if(i<0)protocolos.unshift(cp);else protocolos[i]=cp;saveAll()}
+// ---------- tela ----------
+function renderProtocolos(){
+  var tc=document.getElementById('tab-content'),cont={preparar:0,pronto:0,enviado:0,protocolado:0};protocolos.forEach(function(p){cont[p.status]=(cont[p.status]||0)+1});
+  tc.innerHTML='<div class="page-header"><div class="page-title"><div class="page-icon"><i class="ti ti-send"></i></div><h2>Protocolos</h2></div><div style="display:flex;gap:6px"><button class="btn bo" onclick="ptTribAbrir()"><i class="ti ti-adjustments"></i> Limites dos tribunais</button><button class="btn bp" onclick="ptAbrir()"><i class="ti ti-plus"></i> Novo protocolo</button></div></div>'+
+    '<div class="pt-painel">'+Object.keys(PT_ST).map(function(k){return'<div class="pt-kpi'+(ptFiltro===k?' on':'')+'" onclick="ptFiltro=ptFiltro===\''+k+'\'?\'\':\''+k+'\';renderProtocolos()" style="--c:'+PT_ST[k].c+'"><span>'+PT_ST[k].n+'</span><b>'+(cont[k]||0)+'</b></div>'}).join('')+'</div>'+
+    '<div class="card" style="margin-bottom:14px"><div id="pt-lista"></div></div><div id="pt-ed"></div>';
+  ptRenderLista();if(ptCur)ptRenderEd();
+}
+function ptRenderLista(){
+  var el=document.getElementById('pt-lista');if(!el)return;var l=protocolos.filter(function(p){return!ptFiltro||p.status===ptFiltro});
+  if(!l.length){el.innerHTML='<div class="empty" style="padding:22px"><i class="ti ti-send-off"></i>'+(protocolos.length?'Nenhum protocolo nessa situação':'Nenhum protocolo ainda. Clique em <b>Novo protocolo</b>.')+'</div>';return}
+  el.innerHTML='<table class="gt-table"><thead><tr><th>Cliente</th><th>Processo</th><th>Tribunal</th><th>Tipo</th><th>Prazo</th><th>Situação</th><th>Recibo</th></tr></thead><tbody>'+l.map(function(p){var st=PT_ST[p.status]||PT_ST.preparar,pr=procs.filter(function(x){return x.id===p.procId})[0];
+    return'<tr onclick="ptAbrir(\''+p.id+'\')" style="cursor:pointer'+(ptCur&&ptCur.id===p.id?';background:var(--cream)':'')+'"><td><b>'+esc(p.cli||'—')+'</b></td><td style="font-size:12px">'+esc(pr&&pr.num||(p.tipo==='Petição inicial'?'(nova ação)':'—'))+'</td><td>'+esc(ptTrib(p.trib).nome)+'</td><td>'+esc(p.tipo)+'</td><td>'+(p.prazo?prazolbl(p.prazo):'—')+'</td><td><span class="badge" style="background:'+st.c+';color:#fff">'+st.n+'</span></td><td style="font-size:12px">'+(p.recibo?'<i class="ti ti-file-check" style="color:#15803d"></i> '+esc(p.recibo.numero||fmt(p.recibo.data)):'<span style="color:var(--text3)">—</span>')+'</td></tr>'}).join('')+'</tbody></table>';
+}
+function ptAbrir(id){var p=id?protocolos.filter(function(x){return x.id===id})[0]:null;ptCur=p?JSON.parse(JSON.stringify(p)):ptNovo();ptMem={};if(currentTab!=='protocolos'){switchTabById('protocolos');return}ptRenderLista();ptRenderEd();var e=document.getElementById('pt-ed');if(e&&e.scrollIntoView)e.scrollIntoView({behavior:'smooth',block:'start'})}
+function ptProcOpts(){var a=procs.filter(function(p){return!_ENC[p.st]}).sort(function(x,y){return String(x.cli||'').localeCompare(String(y.cli||''))});
+  return'<option value="">— nova ação / sem processo —</option>'+a.map(function(p){return'<option value="'+p.id+'"'+(ptCur.procId===p.id?' selected':'')+'>'+esc((p.cli||'')+' · '+(p.num||'sem número')+(p.tipoAcao?' · '+p.tipoAcao:''))+'</option>'}).join('')}
+function ptRenderEd(){
+  var el=document.getElementById('pt-ed');if(!el||!ptCur)return;var p=ptCur,tb=ptTrib(p.trib),st=PT_ST[p.status]||PT_ST.preparar,salvo=protocolos.some(function(x){return x.id===p.id});
+  el.innerHTML='<div class="card pt-ed"><div class="card-header" style="flex-wrap:wrap;gap:8px"><h3><i class="ti ti-send"></i> '+(salvo?'Protocolo':'Novo protocolo')+' <span class="badge" style="background:'+st.c+';color:#fff;margin-left:6px">'+st.n+'</span></h3><div style="display:flex;gap:6px">'+(salvo?'<button class="btn bd bs" onclick="ptExcluir()" title="Excluir"><i class="ti ti-trash"></i></button>':'')+'<button class="btn bo bs" onclick="ptCur=null;document.getElementById(\'pt-ed\').innerHTML=\'\';ptRenderLista()"><i class="ti ti-x"></i></button></div></div>'+
+   '<div class="fg" style="padding:12px 16px">'+
+    '<div class="fgr full"><label>Processo</label><select id="pt-proc" onchange="ptProcMudou()">'+ptProcOpts()+'</select></div>'+
+    '<div class="fgr"><label>Cliente</label><input id="pt-cli" value="'+esc(p.cli||'')+'" placeholder="Digite o nome do cliente"'+(p.procId?' disabled':'')+'></div>'+
+    '<div class="fgr"><label>Tribunal</label><select id="pt-trib" onchange="ptCur.trib=this.value;ptMudou();ptRenderEd()">'+ptTribs().map(function(t){return'<option value="'+t.id+'"'+(t.id===p.trib?' selected':'')+'>'+esc(t.nome+' ('+t.sistema+')')+'</option>'}).join('')+'</select></div>'+
+    '<div class="fgr"><label>Tipo</label><select id="pt-tipo" onchange="ptCur.tipo=this.value;ptMudou();ptRenderEd()">'+PT_TIPOS.map(function(t){return'<option'+(t===p.tipo?' selected':'')+'>'+t+'</option>'}).join('')+'</select></div>'+
+    '<div class="fgr"><label>Prazo</label><input type="date" id="pt-prazo" value="'+(p.prazo||'')+'" onchange="ptCur.prazo=this.value;ptCur.prazoId=\'\';ptMudou()"></div>'+
+   '</div>'+
+   '<div class="pt-trib-info'+(tb.confirmar?' conf':'')+'"><i class="ti ti-'+(tb.confirmar?'alert-triangle':'info-circle')+'"></i> <b>'+esc(tb.nome)+'</b>: limite de '+String(tb.limite).replace('.',',')+' MB por PDF'+(tb.maxArq?', até '+tb.maxArq+' arquivos':'')+'. '+esc(tb.sit||'')+'</div>'+
+   ptSecArquivos()+ptSecConf()+ptSecCopiar()+
+   '<div class="pt-rodape"><a class="btn bo" href="'+esc(tb.url||'#')+'" target="_blank" rel="noopener"><i class="ti ti-external-link"></i> Abrir '+esc(tb.nome)+'</a><span style="flex:1"></span>'+
+     (p.status!=='protocolado'?'<button class="btn bo" onclick="ptEnviado()" title="Já protocolou, mas o recibo vem depois"><i class="ti ti-clock-exclamation"></i> Protocolei, recibo depois</button>':'')+
+     '<button class="btn bp" onclick="document.getElementById(\'pt-recibo-in\').click()"><i class="ti ti-file-check"></i> '+(p.recibo?'Trocar recibo':'Anexar recibo')+'</button><input type="file" id="pt-recibo-in" accept=".pdf,image/*" hidden onchange="ptRecibo(this.files[0]);this.value=\'\'"></div>'+
+   (p.recibo?'<div class="pt-recibo"><i class="ti ti-file-check"></i> Recibo <b>'+esc(p.recibo.nome)+'</b>'+(p.recibo.numero?' · protocolo nº '+esc(p.recibo.numero):'')+' · '+fmt(p.recibo.data)+(p.recibo.local?' · salvo na pasta do cliente':'')+(p.recibo.drive?' · <a href="'+esc(p.recibo.drive)+'" target="_blank">ver no Drive</a>':'')+'</div>':'')+
+  '</div>';
+  var cl=document.getElementById('pt-cli');if(cl&&!p.procId){cliAutocomplete('pt-cli',function(c){ptCur.cliId=c.id;ptCur.cli=c.nome;ptMudou();ptRenderEd()});cl.addEventListener('change',function(){ptCur.cli=cl.value.trim();var c=cliPorNome(ptCur.cli);ptCur.cliId=c?c.id:'';ptMudou()})}
+  ptLigarArrastar();
+}
+function ptMudou(){if(ptCur&&ptCur.cli)ptSalvar();ptRenderLista()}
+function ptProcMudou(){var id=document.getElementById('pt-proc').value,p=procs.filter(function(x){return x.id===id})[0];ptCur.procId=id;
+  if(p){ptCur.cli=p.cli||'';ptCur.cliId=p.cliId||((cliPorNome(p.cli)||{}).id)||'';var t=ptTribDoProc(p);if(t)ptCur.trib=t;
+    var z=prazos.filter(function(z){return z.procId===p.id&&!z.cumprido&&z.limite&&z.tipo!=='audiencia'&&z.tipo!=='pericia'}).sort(function(a,b){return a.limite.localeCompare(b.limite)})[0];if(z){ptCur.prazo=z.limite;ptCur.prazoId=z.id}
+    if(ptCur.tipo==='Petição inicial'&&p.num)ptCur.tipo='Manifestação'}
+  ptMudou();ptRenderEd()}
+function ptTribDoProc(p){var t=normTxt([p.trib,p.vara,p.num,p.area].join(' '));if(/\.5\.18\.|trt ?18|trabalh/.test(t))return'trt18';if(/\.4\.01\.|trf ?1|federal/.test(t))return'trf1';if(/\.8\.13\.|tjmg|minas/.test(t))return'tjmg';if(/\.8\.09\.|tjgo|goias/.test(t))return'tjgo';return''}
+// ---------- arquivos ----------
+function ptSecArquivos(){var p=ptCur,tb=ptTrib(p.trib),lim=tb.limite*PT_MB;
+  var linhas=p.arquivos.map(function(a,i){var m=ptMem[a.id],av=[];
+    if(a.assinado)av.push('<span class="pt-av assin"><i class="ti ti-certificate"></i> Assinado digitalmente: não será dividido nem comprimido'+(a.tam>lim?' — <b>acima do limite: reduza na origem</b>':'')+'</span>');
+    else if(a.img)av.push('<span class="pt-av"><i class="ti ti-photo"></i> Imagem: vira PDF</span>');
+    else if(a.tam>lim||ptMediaRuim(a.tam,a.paginas,tb))av.push('<span class="pt-av div"><i class="ti ti-cut"></i> '+ptTam(a.tam)+': será dividido'+(a.paginas?' (~'+Math.max(2,Math.ceil(a.tam/(lim*0.92)))+' partes)':'')+'</span>');
+    if(a.naoSuportado)av.push('<span class="pt-av assin"><i class="ti ti-file-alert"></i> Formato não aceito: converta para PDF</span>');
+    if(!m&&!a.partes)av.push('<span class="pt-av"><i class="ti ti-refresh"></i> Arraste o arquivo de novo para preparar</span>');
+    return'<div class="pt-arq"><div class="pt-ord"><button onclick="ptMover('+i+',-1)"'+(i?'':' disabled')+'>▲</button><span>'+String(i+1).padStart(2,'0')+'</span><button onclick="ptMover('+i+',1)"'+(i<p.arquivos.length-1?'':' disabled')+'>▼</button></div>'+
+      '<div style="flex:1;min-width:0"><input class="pt-desc" value="'+esc(a.desc)+'" onchange="ptCur.arquivos['+i+'].desc=this.value.trim()||ptCur.arquivos['+i+'].desc;ptCur.arquivos['+i+'].partes=null;ptMudou();ptRenderEd()"><div class="pt-meta">'+esc(a.nomeOrig)+' · '+ptTam(a.tam)+(a.paginas?' · '+a.paginas+' pág.':'')+'</div>'+av.join('')+
+      (a.partes?'<div class="pt-partes">'+a.partes.map(function(x){return'<span class="'+(x.tam>lim?'ruim':'')+'"><i class="ti ti-file-type-pdf"></i> '+esc(x.nome)+' · '+ptTam(x.tam)+'</span>'}).join('')+'</div>':'')+
+      '</div><button class="fa-x" title="Tirar" onclick="ptTirar('+i+')">×</button></div>'}).join('');
+  var total=p.arquivos.reduce(function(t,a){return t+(a.partes?a.partes.length:1)},0),prontos=p.arquivos.length&&p.arquivos.every(function(a){return a.partes});
+  return'<div class="pt-sec"><div class="pt-sec-h"><b>Arquivos, na ordem</b><span>'+(p.arquivos.length?p.arquivos.length+' documento(s)'+(prontos?' → '+total+' PDF(s) prontos':''):'')+'</span></div>'+
+    '<div id="pt-drop" class="pt-drop"><i class="ti ti-upload"></i> Arraste a peça e os documentos aqui <span>ou</span> <button class="btn bo bs" onclick="document.getElementById(\'pt-in\').click()">Escolher arquivos</button> <button class="btn bo bs" onclick="ptDaPasta()"><i class="ti ti-folder-open"></i> Da pasta do cliente</button><input type="file" id="pt-in" multiple accept=".pdf,image/jpeg,image/png" hidden onchange="ptAdd(this.files);this.value=\'\'"><div style="font-size:11px;color:var(--text3);margin-top:4px">Os arquivos são preparados aqui no navegador e não são enviados ao CRM.</div></div>'+
+    (linhas?'<div class="pt-lista-arq">'+linhas+'</div><div style="display:flex;gap:6px;flex-wrap:wrap;padding:8px 0 0"><button class="btn bp bs" onclick="ptPreparar()"'+(ptOcupado?' disabled':'')+'><i class="ti ti-wand"></i> '+(ptOcupado?'Preparando…':'Preparar (converter, dividir e nomear)')+'</button>'+(prontos?'<button class="btn bo bs" onclick="ptSalvarPasta()"><i class="ti ti-folder-down"></i> Salvar na pasta do cliente</button><button class="btn bo bs" onclick="ptBaixarTudo()"><i class="ti ti-download"></i> Baixar todos</button>':'')+'</div>'+(tb.maxArq&&total>tb.maxArq?'<div class="pt-trib-info conf"><i class="ti ti-alert-triangle"></i> '+total+' arquivos: o '+esc(tb.nome)+' aceita até '+tb.maxArq+' por peticionamento.</div>':''):'')+'</div>';
+}
+function ptMediaRuim(tam,pags,tb){return!!(tb.mediaAcima&&pags&&tam>tb.mediaAcima*PT_MB&&tam/pags>tb.mediaMax*PT_MB)}
+function ptLigarArrastar(){var d=document.getElementById('pt-drop');if(!d)return;['dragenter','dragover'].forEach(function(ev){d.addEventListener(ev,function(e){e.preventDefault();d.classList.add('on')})});['dragleave','drop'].forEach(function(ev){d.addEventListener(ev,function(e){e.preventDefault();d.classList.remove('on')})});d.addEventListener('drop',function(e){if(e.dataTransfer&&e.dataTransfer.files)ptAdd(e.dataTransfer.files)})}
+function ptDescDe(nome){var n=String(nome).replace(/\.[a-z0-9]+$/i,'').replace(/^\d+\s*[-_.]\s*/,'').replace(/[_]+/g,' ').replace(/\s+/g,' ').trim();return n.charAt(0).toUpperCase()+n.slice(1)}
+function ptAssinado(bytes){var t;try{t=new TextDecoder('latin1').decode(bytes)}catch(e){return false}return/\/ByteRange\s*\[/.test(t)&&/\/Type\s*\/Sig\b|adbe\.pkcs7|ETSI\.CAdES|\/SubFilter/.test(t)}
+function ptPaginas(bytes){try{var t=new TextDecoder('latin1').decode(bytes),m=t.match(/\/Type\s*\/Page[^s]/g);return m?m.length:0}catch(e){return 0}}
+function ptAdd(files){if(!ptCur)return;var l=Array.prototype.slice.call(files||[]);if(!l.length)return;
+  Promise.all(l.map(function(f){return(f.arrayBuffer?f.arrayBuffer():new Response(f).arrayBuffer()).then(function(buf){var b=new Uint8Array(buf),pdf=/\.pdf$/i.test(f.name)||f.type==='application/pdf',img=/^image\/(jpeg|png)$/.test(f.type)||/\.(jpe?g|png)$/i.test(f.name);
+    var a={id:uid(),desc:ptDescDe(f.name),nomeOrig:f.name,tam:f.size||b.length,paginas:pdf?ptPaginas(b):(img?1:0),assinado:pdf&&ptAssinado(b),img:img,naoSuportado:!pdf&&!img,partes:null};ptMem[a.id]={bytes:b,tipo:f.type};return a})})).then(function(novos){
+    novos.sort(function(a,b){return ptPeso(a.desc)-ptPeso(b.desc)});ptCur.arquivos=ptCur.arquivos.concat(novos);ptMudou();ptRenderEd();
+    var ass=novos.filter(function(a){return a.assinado}).length;toast(novos.length+' arquivo(s) adicionado(s)'+(ass?' — '+ass+' assinado(s) digitalmente':'')+'.','ok')});
+}
+// ordem sugerida: peça, procuração, declaração, documentos pessoais, endereço, demais
+function ptPeso(d){var t=normTxt(d);if(/peticao|inicial|contestacao|replica|recurso|manifestacao|embargos|contrarrazoes|peca/.test(t))return 0;if(/procuracao/.test(t))return 1;if(/declaracao|hipossuf/.test(t))return 2;if(/\brg\b|cnh|cpf|identidade|documentos? pessoa/.test(t))return 3;if(/endereco|residencia/.test(t))return 4;return 5}
+function ptMover(i,d){var l=ptCur.arquivos,j=i+d;if(j<0||j>=l.length)return;var x=l[i];l[i]=l[j];l[j]=x;l.forEach(function(a){a.partes=null});ptMudou();ptRenderEd()}
+function ptTirar(i){var a=ptCur.arquivos[i];delete ptMem[a.id];ptCur.arquivos.splice(i,1);ptCur.arquivos.forEach(function(a){a.partes=null});ptMudou();ptRenderEd()}
+function ptPdfLib(){if(window.PDFLib)return Promise.resolve(window.PDFLib);return new Promise(function(res,rej){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js';s.onload=function(){window.PDFLib?res(window.PDFLib):rej(new Error('pdf-lib não carregou'))};s.onerror=function(){rej(new Error('não foi possível carregar a ferramenta de PDF (sem internet?)'))};document.head.appendChild(s)})}
+function ptNomeArq(i,desc,k,n){return String(i+1).padStart(2,'0')+' - '+String(desc).replace(/[\\\/:*?"<>|]+/g,'-').slice(0,80)+(n>1?' ('+k+' de '+n+')':'')+'.pdf'}
+function ptImgPdf(L,m){return L.PDFDocument.create().then(function(doc){var png=/png/.test(m.tipo)||(m.bytes[0]===0x89&&m.bytes[1]===0x50);return(png?doc.embedPng(m.bytes):doc.embedJpg(m.bytes)).then(function(img){var W=595.28,H=841.89,sc=Math.min((W-40)/img.width,(H-40)/img.height,1),w=img.width*sc,h=img.height*sc,pg=doc.addPage([W,H]);pg.drawImage(img,{x:(W-w)/2,y:(H-h)/2,width:w,height:h});return doc.save()})})}
+// divide em partes que respeitem o limite (e a média por página do TJGO); confere cada parte e reparte se preciso
+function ptDividir(L,bytes,tb){
+  var lim=tb.limite*PT_MB,ok=function(tam,pags){return tam<=lim&&!ptMediaRuim(tam,pags,tb)};
+  return L.PDFDocument.load(bytes,{ignoreEncryption:true}).then(function(src){var n=src.getPageCount(),tot=bytes.length;
+    function parte(ini,fim){return L.PDFDocument.create().then(function(d){return d.copyPages(src,range(ini,fim)).then(function(ps){ps.forEach(function(p){d.addPage(p)});return d.save({useObjectStreams:true})})}).then(function(b){return{ini:ini,fim:fim,bytes:b}})}
+    function range(a,b){var r=[];for(var i=a;i<b;i++)r.push(i);return r}
+    function resolver(ini,fim){return parte(ini,fim).then(function(p){if(ok(p.bytes.length,fim-ini)||fim-ini<=1)return[p];var meio=Math.floor((ini+fim)/2);return resolver(ini,meio).then(function(a){return resolver(meio,fim).then(function(b){return a.concat(b)})})})}
+    if(ok(tot,n))return[{ini:0,fim:n,bytes:bytes}];
+    var porParte=Math.max(1,Math.floor(n/Math.ceil(tot/(lim*0.9)))),cortes=[];for(var i=0;i<n;i+=porParte)cortes.push([i,Math.min(n,i+porParte)]);
+    return cortes.reduce(function(pr,c){return pr.then(function(acc){return resolver(c[0],c[1]).then(function(r){return acc.concat(r)})})},Promise.resolve([]));
+  });
+}
+function ptPreparar(){
+  var p=ptCur,tb=ptTrib(p.trib),falta=p.arquivos.filter(function(a){return!ptMem[a.id]&&!a.partes});if(falta.length){alert('Arraste de novo: '+falta.map(function(a){return a.nomeOrig}).join(', ')+'\n\nOs arquivos ficam só na memória do navegador; ao reabrir o protocolo, é preciso adicioná-los outra vez.');return}
+  if(p.arquivos.some(function(a){return a.naoSuportado})){alert('Há arquivo em formato não aceito. Converta para PDF (ou JPG/PNG) e adicione de novo.');return}
+  ptOcupado=true;ptRenderEd();
+  ptPdfLib().then(function(L){
+    return p.arquivos.reduce(function(pr,a,i){return pr.then(function(){var m=ptMem[a.id];if(!m)return;
+      var base=a.img?ptImgPdf(L,m).then(function(b){return[{bytes:b,pags:1}]}):(a.assinado?Promise.resolve([{bytes:m.bytes,pags:a.paginas}]):ptDividir(L,m.bytes,tb).then(function(ps){return ps.map(function(x){return{bytes:x.bytes,pags:x.fim-x.ini}})}));
+      return base.then(function(ps){m.partes=ps.map(function(x,k){return{nome:ptNomeArq(i,a.desc,k+1,ps.length),bytes:x.bytes}});a.partes=ps.map(function(x,k){return{nome:ptNomeArq(i,a.desc,k+1,ps.length),tam:x.bytes.length,pags:x.pags}})})})},Promise.resolve());
+  }).then(function(){ptOcupado=false;if(p.status==='preparar')p.status='pronto';ptMudou();ptRenderEd();var ruins=[].concat.apply([],p.arquivos.map(function(a){return(a.partes||[]).filter(function(x){return x.tam>tb.limite*PT_MB})}));
+    toast(ruins.length?ruins.length+' arquivo(s) continuam acima do limite (documento assinado ou página muito pesada): reduza na origem.':'Arquivos prontos, na ordem e com os nomes padronizados.',ruins.length?'danger':'ok')})
+  .catch(function(e){ptOcupado=false;ptRenderEd();toast('Não foi possível preparar: '+esc(e&&e.message||e),'danger')});
+}
+function ptArquivosProntos(){var r=[];ptCur.arquivos.forEach(function(a){var m=ptMem[a.id];(m&&m.partes||[]).forEach(function(x){r.push(x)})});return r}
+function ptBaixarTudo(){var l=ptArquivosProntos();if(!l.length){alert('Prepare os arquivos de novo (eles ficam só na memória do navegador).');return}l.forEach(function(x,i){setTimeout(function(){baixarBlob(new Blob([x.bytes],{type:'application/pdf'}),x.nome)},i*350)})}
+// ---------- pasta de clientes no computador (Chrome/Edge) ----------
+function ptIdb(){return new Promise(function(res,rej){var r=indexedDB.open('gt_pastas',1);r.onupgradeneeded=function(){r.result.createObjectStore('h')};r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)}})}
+function ptHandleGet(){if(ptRaizMem)return Promise.resolve(ptRaizMem);return ptIdb().then(function(db){return new Promise(function(res){var t=db.transaction('h').objectStore('h').get('raiz');t.onsuccess=function(){res(t.result||null)};t.onerror=function(){res(null)}})}).catch(function(){return null})}
+var ptRaizMem=null;
+function ptHandleSet(h){ptRaizMem=h;return ptIdb().then(function(db){return new Promise(function(res){var t=db.transaction('h','readwrite');t.objectStore('h').put(h,'raiz');t.oncomplete=function(){res()};t.onerror=function(){res()}})}).catch(function(){})}
+function ptPastaSuportada(){return typeof window.showDirectoryPicker==='function'}
+function ptRaiz(){
+  if(!ptPastaSuportada())return Promise.reject(new Error('este navegador não acessa pastas do computador. Use o Chrome (ou Edge).'));
+  return ptHandleGet().then(function(h){
+    if(h)return h.queryPermission({mode:'readwrite'}).then(function(s){if(s==='granted')return h;return h.requestPermission({mode:'readwrite'}).then(function(s2){if(s2==='granted')return h;throw new Error('permissão para a pasta de clientes negada')})});
+    alert('Escolha a pasta onde ficam as pastas dos clientes (uma vez só neste computador).');
+    return window.showDirectoryPicker({id:'gt-clientes',mode:'readwrite'}).then(function(nh){return ptHandleSet(nh).then(function(){return nh})});
+  });
+}
+function ptTrocarRaiz(){ptHandleSet(null).then(function(){toast('Na próxima vez, o sistema pede a pasta de clientes de novo.','ok')})}
+function ptPastaCliente(raiz,criar){var c=cliPorId(ptCur.cliId)||{nome:ptCur.cli},alvo=normTxt(c.nome).replace(/[^a-z0-9 ]/g,'').trim(),doc=soDigitos(c.doc||''),achada=null,cands=[];
+  if(!alvo)return Promise.reject(new Error('informe o cliente'));
+  var it=raiz.values(),passo=function(){return it.next().then(function(r){if(r.done)return;var e=r.value;if(e.kind==='directory'){var n=normTxt(e.name).replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();if((doc&&soDigitos(e.name).indexOf(doc)>-1)||n===alvo||n.indexOf(alvo)===0)cands.push(e)}return passo()})};
+  return passo().then(function(){achada=cands[0];if(achada)return achada;if(!criar)return null;var nome=(c.nome||ptCur.cli)+(c.doc?' — '+fmtDoc(c.doc).replace(/\//g,'-'):'');return raiz.getDirectoryHandle(nome.replace(/[\\\/:*?"<>|]+/g,'-'),{create:true})})}
+function ptPastaProtocolo(dirCli){var p=ptCur;return dirCli.getDirectoryHandle('Protocolos',{create:true}).then(function(d){return d.getDirectoryHandle((p.recibo&&p.recibo.data||todayStr)+' - '+p.tipo.replace(/[\\\/:*?"<>|]+/g,'-'),{create:true})})}
+function ptGravar(dir,nome,bytes){return dir.getFileHandle(nome,{create:true}).then(function(fh){return fh.createWritable()}).then(function(w){return w.write(bytes).then(function(){return w.close()})})}
+function ptSalvarPasta(){var l=ptArquivosProntos();if(!l.length){alert('Prepare os arquivos de novo (eles ficam só na memória do navegador).');return}
+  ptRaiz().then(function(r){return ptPastaCliente(r,true)}).then(ptPastaProtocolo).then(function(d){return l.reduce(function(pr,x){return pr.then(function(){return ptGravar(d,x.nome,x.bytes)})},Promise.resolve()).then(function(){toast(l.length+' arquivo(s) salvos em '+esc(d.name)+' (pasta do cliente › Protocolos).','ok')})})
+  .catch(function(e){if(e&&e.name==='AbortError')return;toast('Pasta do cliente: '+esc(e&&e.message||e),'danger')})}
+function ptDaPasta(){ptRaiz().then(function(r){return ptPastaCliente(r,false)}).then(function(d){if(!d){alert('Não encontrei a pasta de '+(ptCur.cli||'cliente')+'. Escolha os arquivos manualmente.');document.getElementById('pt-in').click();return}
+    if(window.showOpenFilePicker)return window.showOpenFilePicker({multiple:true,startIn:d,types:[{description:'PDF e imagens',accept:{'application/pdf':['.pdf'],'image/jpeg':['.jpg','.jpeg'],'image/png':['.png']}}]}).then(function(hs){return Promise.all(hs.map(function(h){return h.getFile()}))}).then(ptAdd)})
+  .catch(function(e){if(e&&e.name==='AbortError')return;toast(esc(e&&e.message||e),'danger')})}
+// ---------- conferência ----------
+var PT_CONF={
+  'Petição inicial':[['Procuração',/procuracao/],['Declaração de hipossuficiência',/hipossuf|declaracao de pobreza|declaracao/],['Documentos pessoais (RG/CPF ou CNH)',/\brg\b|cnh|cpf|identidade|documentos? pessoa/],['Comprovante de endereço',/endereco|residencia/],['Valor da causa informado',null,'valor']],
+  'Contestação':[['Procuração / substabelecimento',/procuracao|substabelec/],['Atos constitutivos (se pessoa jurídica)',/contrato social|estatuto|ato constitutivo/]],
+  'Recurso':[['Comprovante de preparo (custas/depósito) ou gratuidade deferida',/preparo|custas|deposito|gru|guia/]],
+  'Embargos de declaração':[],'Réplica':[],'Manifestação':[],'Contrarrazões':[],'Juntada de documentos':[],'Outro':[]
+};
+function ptTxtArqs(){return normTxt(ptCur.arquivos.map(function(a){return a.desc+' '+a.nomeOrig}).join(' | '))}
+function ptRenda(){var f=fichasAt.filter(function(x){return(ptCur.cliId&&x.cliId===ptCur.cliId)})[0];return f?lerValorBR(String(f.renda||'')):0}
+function ptItensConf(){var p=ptCur,l=(PT_CONF[p.tipo]||[]).map(function(x){return{k:x[0],re:x[1],campo:x[2]}}),t=ptTxtArqs();
+  if(p.tipo==='Petição inicial'&&(p.trib==='trt18'||p.trib==='tjgo'||p.trib==='trf1'||p.trib==='tjmg')){var r=ptRenda();
+    l.push({k:'Gratuidade (ADC 80): holerites ou CTPS',re:/holerite|contracheque|ctps|carteira de trabalho/});l.push({k:'Gratuidade (ADC 80): DIRPF',re:/dirpf|irpf|imposto de renda|declaracao de ir/});
+    if(r>5000)l.push({k:'Renda acima de R$ 5.000 (ficha): prova de despesas e encargos',re:/despesa|gastos|comprovantes? de pagamento|encargo/})}
+  return l.map(function(x){var auto=x.campo==='valor'?!!(p.campos&&p.campos.valor):(x.re?x.re.test(t):false),man=p.conf[x.k];return{k:x.k,ok:man===undefined?auto:!!man,auto:auto,man:man!==undefined,campo:x.campo}})}
+function ptSecConf(){var it=ptItensConf();if(!it.length)return'';var falta=it.filter(function(x){return!x.ok}).length;
+  return'<div class="pt-sec"><div class="pt-sec-h"><b>Conferência</b><span>'+(falta?'<span style="color:#b91c1c">'+falta+' pendente(s)</span>':'<span style="color:#15803d">tudo conferido</span>')+'</span></div>'+
+    it.map(function(x){return'<label class="pt-ck'+(x.ok?' ok':'')+'"><input type="checkbox"'+(x.ok?' checked':'')+' onchange="ptCur.conf[\''+faArg(x.k)+'\']=this.checked;ptMudou();ptRenderEd()"> <span>'+(x.ok?'✔':'✖')+' '+esc(x.k)+(x.ok?'':': FALTA')+'</span>'+(x.auto&&!x.man&&!x.campo?'<small>achado nos arquivos</small>':'')+'</label>'}).join('')+
+    '<div style="font-size:11px;color:var(--text3);margin-top:4px">A conferência olha os nomes dos arquivos e o que você marcar: a decisão é sua.'+(ptCur.tipo==='Petição inicial'?' Gratuidade: ações desde 11/09/2026 seguem a ADC 80 (STF) — confira a ata antes de citar.':'')+'</div></div>'}
+// ---------- copiar e colar ----------
+function ptSecCopiar(){var p=ptCur,c=cliPorId(p.cliId)||{},pr=procs.filter(function(x){return x.id===p.procId})[0]||{},cp=p.campos||{};
+  var campos=[['Nome',c.nome||p.cli],['CPF/CNPJ',c.doc?fmtDoc(c.doc):''],['Endereço',cliEndereco(c)],['Nº do processo',pr.num],['Ação',pr.tipoAcao||pr.area],['Parte contrária',(pr.obs&&(/parte contr[aá]ria:\s*([^\n]+)/i.exec(pr.obs)||[])[1])||'']];
+  return'<div class="pt-sec"><div class="pt-sec-h"><b>Copiar e colar</b><span>clique para copiar</span></div><div class="pt-copiar">'+
+    campos.filter(function(x){return x[1]}).map(function(x){return'<button type="button" onclick="ptCopiar(this,\''+faArg(x[1])+'\')"><small>'+x[0]+'</small>'+esc(String(x[1]).slice(0,60))+'</button>'}).join('')+
+    '<div class="pt-cpin"><small>Classe</small><input value="'+esc(cp.classe||pr.djClasse||'')+'" onchange="ptCur.campos.classe=this.value.trim();ptMudou()" placeholder="ex.: Ação Trabalhista - Rito Ordinário"><button type="button" onclick="ptCopiar(this,this.previousElementSibling.value)"><i class="ti ti-copy"></i></button></div>'+
+    '<div class="pt-cpin"><small>Valor da causa</small><input value="'+esc(cp.valor||'')+'" onchange="ptCur.campos.valor=this.value.trim();ptMudou();ptRenderEd()" placeholder="0,00" inputmode="decimal"><button type="button" onclick="ptCopiar(this,this.previousElementSibling.value)"><i class="ti ti-copy"></i></button></div>'+
+    '</div></div>'}
+function ptCopiar(btn,t){if(!t)return;var ok=function(){btn.classList.add('copiado');setTimeout(function(){btn.classList.remove('copiado')},900)};if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,function(){prompt('Copie:',t)});else prompt('Copie:',t)}
+// ---------- envio e recibo ----------
+function ptEnviado(){if(!ptCur.cli){alert('Informe o cliente.');return}ptCur.status='enviado';ptCur.enviadoEm=new Date().toISOString();ptSalvar();renderProtocolos();toast('Marcado como protocolado SEM recibo: fica em vermelho até você anexar o recibo.','danger')}
+function ptRecibo(f){if(!f)return;if(!ptCur.cli){alert('Informe o cliente.');return}
+  var num=prompt('Número do protocolo (opcional):',(ptCur.recibo&&ptCur.recibo.numero)||'');if(num===null)return;
+  var baixa=ptCur.prazoId&&!(prazos.filter(function(z){return z.id===ptCur.prazoId})[0]||{}).cumprido?confirm('Dar baixa no prazo ligado a este protocolo (marcar como cumprido)?'):false;
+  var ext=(/\.(pdf|png|jpe?g)$/i.exec(f.name)||['.pdf'])[0].toLowerCase(),nome='Recibo - '+ptCur.tipo+' - '+todayStr+(num?' - '+num.replace(/[\\\/:*?"<>|]+/g,'-'):'')+ext;
+  ptCur.recibo={nome:nome,numero:(num||'').trim(),data:todayStr,local:false,drive:''};ptCur.status='protocolado';ptCur.protocoladoEm=new Date().toISOString();
+  if(baixa){var z=prazos.filter(function(z){return z.id===ptCur.prazoId})[0];if(z){z.cumprido=true;z.cumpridoEm=todayStr}}
+  if(ptCur.procId)ands.push({id:uid(),procId:ptCur.procId,data:todayStr,tipo:'Protocolo',desc:ptCur.tipo+' protocolada no '+ptTrib(ptCur.trib).nome+(num?' — protocolo nº '+num:'')+' (recibo arquivado).',por:sbUser?sbUser.email:''});
+  ptSalvar();renderProtocolos();
+  (f.arrayBuffer?f.arrayBuffer():new Response(f).arrayBuffer()).then(function(buf){var b=new Uint8Array(buf);
+    var local=ptPastaSuportada()?ptRaiz().then(function(r){return ptPastaCliente(r,true)}).then(ptPastaProtocolo).then(function(d){return ptGravar(d,nome,b)}).then(function(){ptCur.recibo.local=true;return'pasta do cliente'}).catch(function(e){if(e&&e.name==='AbortError')return'';baixarBlob(new Blob([b],{type:f.type||'application/pdf'}),nome);return'downloads'}):(baixarBlob(new Blob([b],{type:f.type||'application/pdf'}),nome),Promise.resolve('downloads'));
+    return local.then(function(onde){return ptReciboDrive(nome,b,f.type).then(function(link){if(link)ptCur.recibo.drive=link;ptSalvar();renderProtocolos();toast('Recibo arquivado'+(onde?' na '+onde:'')+(link?' e no Google Drive':'')+'.','ok')})});
+  });
+}
+function ptReciboDrive(nome,bytes,tipo){var c=cliPorId(ptCur.cliId);if(!c||!(typeof gdrAtivo==='function'&&gdrAtivo()&&gdrConectado()))return Promise.resolve('');
+  return gdrPastaCliente(c).then(function(){if(c.drive.protocolos)return gdrExiste(c.drive.protocolos).then(function(j){return j?c.drive.protocolos:null});return null}).then(function(id){return id||gdrNovaPasta('Protocolos',c.drive.pasta,{gtcrm:'protocolos',cliId:c.id}).then(function(n){c.drive.protocolos=n.id;saveAll();return n.id})})
+    .then(function(pasta){return gdrFetch(GDR_UP+'files?uploadType=multipart&fields=id,webViewLink',{method:'POST',body:gdrMultipart({name:nome,parents:[pasta],appProperties:{gtcrm:'recibo',ptId:ptCur.id,cliId:c.id}},new Blob([bytes],{type:tipo||'application/pdf'}))})}).then(gdrJson).then(function(j){return j.webViewLink||''}).catch(function(e){toast('Recibo não foi para o Drive: '+esc(e&&e.message||e),'danger');return''})}
+function ptExcluir(){if(!confirm('Excluir este protocolo do CRM? (Arquivos e recibo salvos na pasta do cliente continuam lá.)'))return;protocolos=protocolos.filter(function(x){return x.id!==ptCur.id});ptCur=null;saveAll();renderProtocolos()}
+// ---------- limites dos tribunais (editáveis) ----------
+function ptTribAbrir(){document.getElementById('ptt-txt').value=ptTribs().map(function(t){return[t.id,t.nome,t.sistema,t.limite,t.maxArq||0,t.mediaAcima||'',t.mediaMax||'',t.confirmar?'confirmar':'ok',t.url,t.sit||''].join(' | ')}).join('\n');openModal('mPtTrib')}
+function ptTribSalvar(padrao){if(padrao){delete cfg.ptTribunais}else{var l=document.getElementById('ptt-txt').value.split('\n').map(function(s){var c=s.split('|').map(function(x){return x.trim()});if(c.length<9||!c[0])return null;var n=function(v){return+String(v).replace(',','.')||0};return{id:c[0],nome:c[1],sistema:c[2],limite:n(c[3]),maxArq:n(c[4]),mediaAcima:n(c[5]),mediaMax:n(c[6]),confirmar:c[7]==='confirmar',url:c[8],sit:c.slice(9).join(' | ')}}).filter(function(t){return t&&t.limite>0});
+  if(!l.length){alert('Formato: id | nome | sistema | limite MB | máx. arquivos | média acima de MB | média máx MB/pág | ok ou confirmar | endereço | observação');return}cfg.ptTribunais=l}
+  cfgSalvar('Limites dos tribunais salvos.');closeModal('mPtTrib');renderProtocolos()}
+function ptPendentesQtd(){return protocolos.filter(function(p){return p.status==='enviado'}).length}
 // ATENDIMENTOS
 function renderAtendimentos(){
   if(atSub==='fichas'){renderFichas();return}
@@ -7781,7 +8011,7 @@ function e2Overlay(){
   });
 }
 
-var tabRender={escritorio2d:renderEscritorio2D,kanban:renderKanban,dashboard:renderDashboard,processos:renderProcessos,clientes:renderClientes,tarefas:renderTarefas,prazos:renderPrazos,intimacoes:renderIntimacoes,atendimentos:renderAtendimentos,horas:renderHoras,minutas:renderMinutas,jurisprudencia:function(){minutaSub='jp';switchTabById('minutas')},agenda:renderAgenda,financeiro:renderFinanceiro,produtividade:renderProdutividade,relatorios:renderRelatorios,assinaturas:renderAssinaturas,calculos:renderCalculos,portais:renderPortais,historico:renderHistorico,config:renderConfig};
+var tabRender={escritorio2d:renderEscritorio2D,kanban:renderKanban,dashboard:renderDashboard,processos:renderProcessos,clientes:renderClientes,tarefas:renderTarefas,prazos:renderPrazos,protocolos:renderProtocolos,intimacoes:renderIntimacoes,atendimentos:renderAtendimentos,horas:renderHoras,minutas:renderMinutas,jurisprudencia:function(){minutaSub='jp';switchTabById('minutas')},agenda:renderAgenda,financeiro:renderFinanceiro,produtividade:renderProdutividade,relatorios:renderRelatorios,assinaturas:renderAssinaturas,calculos:renderCalculos,portais:renderPortais,historico:renderHistorico,config:renderConfig};
 function switchTab(tab,el){
   currentTab=tab;
   document.querySelectorAll('.nav-item').forEach(function(b){b.classList.remove('active')});
