@@ -150,6 +150,13 @@ body{font-family:'Inter',sans-serif;font-size:14px;background:var(--cream);color
 .month-nav button:hover{background:var(--cream2);color:var(--wine)}
 
 /* AUTOMAÇÕES */
+.md-topo{font-size:13px;color:var(--text2);margin:-4px 0 12px}
+.md-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.md-card{margin-bottom:12px}.md-n{font-size:11px;background:var(--cream);border-radius:999px;padding:0 7px;color:var(--wine2);margin-left:4px}
+.md-it{padding:8px 16px;border-top:1px solid var(--border);font-size:13px;cursor:pointer}.md-it:hover{background:var(--cream)}.md-it b{color:var(--wine2);margin-right:4px}.md-it span{display:block;font-size:11.5px;color:var(--text3)}.md-it.urg{background:#fef2f2}.md-it.urg b{color:#b91c1c}
+.md-vazio{padding:12px 16px;font-size:12px;color:var(--text3)}.md-al{padding:8px 16px;border-top:1px solid var(--border);font-size:13px;color:#7f1d1d}.md-al a{color:var(--wine2)}
+.rp-res{margin-top:12px;border:1px solid var(--border);border-radius:var(--r);padding:8px 12px}.rp-res div{display:flex;justify-content:space-between;font-size:13px;padding:3px 0}.rp-res .rp-tot{border-top:1px solid var(--border2);margin-top:4px;padding-top:7px;font-size:15px}.rp-res .rp-tot b{color:#15803d}
+@media(max-width:900px){.md-grid{grid-template-columns:1fr}}
+
 .ai-bar{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:12px;background:#f5f3ff;border:1px solid #ddd6fe;color:#4c1d95;border-radius:var(--r);padding:7px 12px;margin-bottom:12px}.ai-bar label{display:flex;gap:5px;align-items:center;cursor:pointer}.ai-bar input{width:auto}
 .msg-nb{background:#ef4444;color:#fff;border-radius:999px;padding:0 6px;font-size:10px;margin-left:4px}
 .msg-topo{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;background:#f0fdf4;border:1px solid #bbf7d0;color:#14532d;border-radius:var(--r);padding:9px 12px;margin-bottom:12px}.msg-topo input{padding:3px 6px;border:1px solid var(--border2);border-radius:6px}
@@ -600,6 +607,7 @@ mark.jp-mk{background:#fde68a;color:inherit;border-radius:2px;padding:0 1px}
   <div class="sidebar">
     <div class="sidebar-section">Principal</div>
     <div class="nav-item active" onclick="switchTab('dashboard',this)"><i class="ti ti-layout-dashboard"></i><span>Dashboard</span></div>
+    <div class="nav-item" onclick="switchTab('meudia',this)"><i class="ti ti-sun"></i><span>Meu dia</span></div>
     <div class="nav-item" onclick="switchTab('escritorio2d',this)"><i class="ti ti-device-gamepad-2"></i><span>Escritório 2D</span></div>
     <div class="nav-item" onclick="switchTab('processos',this)"><i class="ti ti-folder"></i><span>Processos</span></div>
     <div class="nav-item" onclick="switchTab('clientes',this)"><i class="ti ti-users"></i><span>Clientes</span></div>
@@ -790,6 +798,36 @@ mark.jp-mk{background:#fde68a;color:inherit;border-radius:2px;padding:0 1px}
 <div class="modal" style="max-width:640px"><div class="mh"><h2 style="font-size:17px"><i class="ti ti-file-certificate"></i> <span id="mFaContrT">Documentos da contratação</span></h2><button class="btn bo bs" onclick="closeModal('mFaContr')" aria-label="Fechar"><i class="ti ti-x"></i></button></div>
 <div class="mb" id="fac-corpo"></div>
 <div class="mf"><button class="btn bo" onclick="closeModal('mFaContr')">Cancelar</button><button class="btn bp" id="fac-gerar" onclick="faContrGerar()"><i class="ti ti-file-export"></i> Gerar os marcados</button></div>
+</div></div>
+<div id="mRepasse" class="overlay hidden" onclick="if(event.target.id==='mRepasse')closeModal('mRepasse')">
+<div class="modal" style="max-width:560px"><div class="mh"><h2 style="font-size:17px"><i class="ti ti-calculator"></i> <span id="rp-t">Repasse</span></h2><button class="btn bo bs" onclick="closeModal('mRepasse')" aria-label="Fechar"><i class="ti ti-x"></i></button></div>
+<div class="mb"><div class="fg" oninput="repasseCalc()" onchange="repasseCalc()">
+<div class="fgr"><label>Origem</label><select id="rp-orig"><option>RPV</option><option>Precatório</option><option>Alvará</option><option>Acordo</option><option>Atrasados do INSS</option></select></div>
+<div class="fgr"><label>Data do levantamento</label><input type="date" id="rp-data"></div>
+<div class="fgr"><label>Valor levantado (R$)</label><input id="rp-val" inputmode="decimal" placeholder="0,00"></div>
+<div class="fgr"><label>Honorários de êxito (%)</label><input id="rp-perc" inputmode="decimal" placeholder="30"><div id="rp-perc-info" style="font-size:11px;color:var(--text3);margin-top:3px"></div></div>
+<div class="fgr"><label>Despesas a reembolsar (R$)</label><input id="rp-desp" inputmode="decimal" placeholder="0,00"></div>
+<div class="fgr"><label>Outro desconto (R$)</label><input id="rp-outros" inputmode="decimal" placeholder="0,00"><input id="rp-outros-d" placeholder="Descrição (ex.: parcela de honorários fixos em aberto)" style="margin-top:4px"></div>
+</div><div id="rp-res" class="rp-res"></div><div style="font-size:11px;color:var(--text3);margin-top:6px">Confira o percentual e a base de cálculo no contrato assinado. O limite do art. 50 do Código de Ética (cláusula 3.5) vale para a soma com a sucumbência.</div></div>
+<div class="mf" style="flex-wrap:wrap"><button class="btn bo" onclick="repasseRecibo()"><i class="ti ti-file-text"></i> Recibo de repasse</button><button class="btn bo" onclick="repasseWhats()"><i class="ti ti-brand-whatsapp"></i> Avisar o cliente</button><button class="btn bp" onclick="repasseLancar()"><i class="ti ti-cash"></i> Lançar honorários</button></div>
+</div></div>
+<div id="mReq" class="overlay hidden" onclick="if(event.target.id==='mReq')closeModal('mReq')">
+<div class="modal" style="max-width:560px"><div class="mh"><h2><i class="ti ti-building-bank"></i> Requerimento no INSS</h2><button class="btn bo bs" onclick="closeModal('mReq')" aria-label="Fechar"><i class="ti ti-x"></i></button></div>
+<div class="mb"><div class="fg"><div class="fgr full"><label>Cliente</label><input id="rq-cli" placeholder="Digite o nome"></div>
+<div class="fgr"><label>Benefício / serviço</label><input id="rq-ben" placeholder="ex.: BPC/LOAS, aposentadoria por idade"></div><div class="fgr"><label>DER</label><input type="date" id="rq-der"></div>
+<div class="fgr"><label>Nº do protocolo</label><input id="rq-prot"></div><div class="fgr"><label>Situação</label><select id="rq-st"></select></div>
+<div class="fgr full"><label>Observações</label><textarea id="rq-obs" rows="2"></textarea></div></div></div>
+<div class="mf"><button class="btn bd" id="rq-del" onclick="reqExcluir()" style="margin-right:auto"><i class="ti ti-trash"></i></button><button class="btn bo" onclick="closeModal('mReq')">Cancelar</button><button class="btn bp" onclick="reqSalvar()"><i class="ti ti-check"></i> Salvar</button></div>
+</div></div>
+<div id="mMsgEd" class="overlay hidden" onclick="if(event.target.id==='mMsgEd')closeModal('mMsgEd')">
+<div class="modal" style="max-width:620px"><div class="mh"><h2 style="font-size:16px"><i class="ti ti-pencil"></i> <span id="me-t"></span></h2><button class="btn bo bs" onclick="closeModal('mMsgEd')" aria-label="Fechar"><i class="ti ti-x"></i></button></div>
+<div class="mb"><textarea id="me-txt" style="width:100%;min-height:320px;font-family:inherit;font-size:13px;line-height:1.5"></textarea></div>
+<div class="mf"><button class="btn bo" onclick="closeModal('mMsgEd')">Cancelar</button><button class="btn bp" onclick="msgEditarEnviar()"><i class="ti ti-brand-whatsapp"></i> Enviar pelo WhatsApp</button></div>
+</div></div>
+<div id="mSemFases" class="overlay hidden" onclick="if(event.target.id==='mSemFases')closeModal('mSemFases')">
+<div class="modal" style="max-width:620px"><div class="mh"><h2 style="font-size:16px"><i class="ti ti-layout-kanban"></i> Textos das fases para o cliente</h2><button class="btn bo bs" onclick="closeModal('mSemFases')" aria-label="Fechar"><i class="ti ti-x"></i></button></div>
+<div class="mb"><div style="font-size:12px;color:var(--text3);margin-bottom:8px">Opcional: uma explicação curta de cada fase do quadro "Processos por fase", que vai na atualização semanal logo abaixo do nome da fase.</div><div class="fg" id="sf-corpo"></div></div>
+<div class="mf"><button class="btn bo" onclick="closeModal('mSemFases')">Cancelar</button><button class="btn bp" onclick="semFasesSalvar()"><i class="ti ti-check"></i> Salvar</button></div>
 </div></div>
 <div id="mE2Nomes" class="overlay hidden" onclick="if(event.target.id==='mE2Nomes')closeModal('mE2Nomes')">
 <div class="modal" style="max-width:520px"><div class="mh"><h2><i class="ti ti-users"></i> Renomear a equipe</h2><button class="btn bo bs" onclick="closeModal('mE2Nomes')" aria-label="Fechar"><i class="ti ti-x"></i></button></div>
@@ -2828,8 +2866,9 @@ function ptTam(b){return b>=PT_MB?(Math.round(b/PT_MB*10)/10).toString().replace
 function ptSalvar(){if(!ptCur)return;var i=protocolos.findIndex(function(x){return x.id===ptCur.id}),cp=JSON.parse(JSON.stringify(ptCur));if(i<0)protocolos.unshift(cp);else protocolos[i]=cp;saveAll()}
 // ---------- tela ----------
 function renderProtocolos(){
+  if(ptAba==='inss'){renderReqs();return}
   var tc=document.getElementById('tab-content'),cont={preparar:0,pronto:0,enviado:0,protocolado:0};protocolos.forEach(function(p){cont[p.status]=(cont[p.status]||0)+1});
-  tc.innerHTML='<div class="page-header"><div class="page-title"><div class="page-icon"><i class="ti ti-send"></i></div><h2>Protocolos</h2></div><div style="display:flex;gap:6px"><button class="btn bo" onclick="ptTribAbrir()"><i class="ti ti-adjustments"></i> Limites dos tribunais</button><button class="btn bp" onclick="ptAbrir()"><i class="ti ti-plus"></i> Novo protocolo</button></div></div>'+
+  tc.innerHTML='<div class="page-header"><div class="page-title"><div class="page-icon"><i class="ti ti-send"></i></div><h2>Protocolos</h2></div><div style="display:flex;gap:6px"><button class="btn bo" onclick="ptTribAbrir()"><i class="ti ti-adjustments"></i> Limites dos tribunais</button><button class="btn bp" onclick="ptAbrir()"><i class="ti ti-plus"></i> Novo protocolo</button></div></div>'+ptAbasHtml()+
     '<div class="pt-painel">'+Object.keys(PT_ST).map(function(k){return'<div class="pt-kpi'+(ptFiltro===k?' on':'')+'" onclick="ptFiltro=ptFiltro===\''+k+'\'?\'\':\''+k+'\';renderProtocolos()" style="--c:'+PT_ST[k].c+'"><span>'+PT_ST[k].n+'</span><b>'+(cont[k]||0)+'</b></div>'}).join('')+'</div>'+
     '<div class="card" style="margin-bottom:14px"><div id="pt-lista"></div></div><div id="pt-ed"></div>';
   ptRenderLista();if(ptCur)ptRenderEd();
@@ -2993,6 +3032,7 @@ function ptRecibo(f){if(!f)return;if(!ptCur.cli){alert('Informe o cliente.');ret
   var ext=(/\.(pdf|png|jpe?g)$/i.exec(f.name)||['.pdf'])[0].toLowerCase(),nome='Recibo - '+ptCur.tipo+' - '+todayStr+(num?' - '+num.replace(/[\\\/:*?"<>|]+/g,'-'):'')+ext;
   ptCur.recibo={nome:nome,numero:(num||'').trim(),data:todayStr,local:false,drive:''};ptCur.status='protocolado';ptCur.protocoladoEm=new Date().toISOString();
   if(baixa){var z=prazos.filter(function(z){return z.id===ptCur.prazoId})[0];if(z){z.cumprido=true;z.cumpridoEm=todayStr}}
+  try{ptPosRecibo(ptCur)}catch(e){}
   if(ptCur.procId)ands.push({id:uid(),procId:ptCur.procId,data:todayStr,tipo:'Protocolo',desc:ptCur.tipo+' protocolada no '+ptTrib(ptCur.trib).nome+(num?' — protocolo nº '+num:'')+' (recibo arquivado).',por:sbUser?sbUser.email:''});
   ptSalvar();renderProtocolos();
   (f.arrayBuffer?f.arrayBuffer():new Response(f).arrayBuffer()).then(function(buf){var b=new Uint8Array(buf);
@@ -3050,7 +3090,7 @@ function faContrGerar(){if(!faContr.ids.length){alert('Marque ao menos um docume
     return wordArquivo(m).then(function(buf){var doc=wordNovoDoc(buf,function(part){if(part.module)return'';brancos++;return'________'});doc.render(limpo);
       var blob=doc.getZip().generate({type:'blob',mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',compression:'DEFLATE'}),nome=(m.nome+' - '+c.nome).replace(/[\\/:*?"<>|]+/g,'-')+'.docx';
       baixarBlob(blob,nome);if(anexar)wordAnexar(c.id,blob,nome);gerados++;return new Promise(function(r){setTimeout(r,400)})})})},Promise.resolve())})
-  .then(function(){bt.disabled=false;closeModal('mFaContr');toast(gerados+' documento(s) gerado(s) para '+esc(c.nome)+(brancos?' — '+brancos+' campo(s) ficaram em branco ("________")':'')+'. Confira antes de mandar assinar.',brancos?'warn':'ok')})
+  .then(function(){faContrRegistrar(c,faContr.ids,dig,p);var mp=faContr.ids.indexOf('gt-contrato')>-1?faContrParcelas(c,p,dig):'';saveAll();bt.disabled=false;closeModal('mFaContr');toast(gerados+' documento(s) gerado(s) para '+esc(c.nome)+(mp?' — '+mp:'')+(brancos?' — '+brancos+' campo(s) ficaram em branco ("________")':'')+'. Confira antes de mandar assinar.',brancos?'warn':'ok')})
   .catch(function(e){bt.disabled=false;alert('Não foi possível gerar: '+(typeof wordErroTexto==='function'?wordErroTexto(e):e))})}
 
 // ---------- 2) intimação → prazo → tarefa + protocolo "A preparar" ----------
@@ -3099,24 +3139,167 @@ function msgItens(){
   clientes.filter(function(c){return c.aniv&&String(c.aniv).slice(5,10)===todayStr.slice(5,10)}).forEach(function(c){
     it.push({ch:'aniv-'+c.id+'-'+todayStr.slice(0,4),grupo:'Aniversários',ic:'cake',cli:c,tit:'Aniversário hoje',msg:'Olá, '+primeiroNome(c.nome)+'! 🎉\n\nToda a equipe do escritório '+e.nome+' deseja um feliz aniversário! Muita saúde, paz e conquistas.\n\nUm abraço,\n'+e.advogado})});
   // resumo semanal (clientes com movimentação nos últimos 7 dias)
-  var mov={};ands.filter(function(a){return a.data>=addDays(todayStr,-6)&&a.data<=todayStr}).forEach(function(a){var c=msgCliDeProc(a.procId);if(c&&c.id)mov[c.id]=c});
+  it=it.concat(cl56Itens(),semItens());
+  var mov={};if(!semHoje())ands.filter(function(a){return a.data>=addDays(todayStr,-6)&&a.data<=todayStr}).forEach(function(a){var c=msgCliDeProc(a.procId);if(c&&c.id)mov[c.id]=c});
   Object.keys(mov).forEach(function(cid){var c=mov[cid];it.push({ch:'sem-'+cid+'-'+e2SemanaIni(),grupo:'Resumo da semana',ic:'calendar-stats',cli:c,tit:'Houve movimentação nos últimos 7 dias',msgFn:function(){return typeof rsClienteTexto==='function'?rsClienteTexto(c.nome,c.id,todayStr):''}})});
   return it;
 }
 function msgTxt(m){if(m.msg==null)m.msg=m.msgFn?m.msgFn():'';return m.msg}
-var MSG_ORDEM=['Audiências','Perícias','Protocolos feitos','Documentos pendentes','Honorários vencidos','Aniversários','Resumo da semana'];
+// ===================== AUTOMAÇÕES 2 (contrato, NF, repasse, requerimentos INSS, backup, Meu dia, atualização semanal) =====================
+// ---------- contratação → parcelas no Financeiro e registro do contrato no cliente ----------
+function faDatasVenc(txt){var r=[],re=/(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?/g,m;while((m=re.exec(String(txt||'')))){r.push({d:+m[1],m:+m[2],a:m[3]?(+m[3]<100?2000+(+m[3]):+m[3]):0})}
+  var ano=(r.filter(function(x){return x.a}).slice(-1)[0]||{}).a||+todayStr.slice(0,4);
+  for(var i=r.length-1;i>=0;i--){if(r[i].a)ano=r[i].a;else{r[i].a=ano;if(i<r.length-1){var prox=r[i+1];if(r[i].m>prox.m)r[i].a=prox.a-1}}}
+  return r.map(function(x){return x.a+'-'+String(x.m).padStart(2,'0')+'-'+String(x.d).padStart(2,'0')})}
+function faContrParcelas(c,p,dig){
+  var v=lerValorBR(String(dig.HONORARIOS||'').replace(/r\$\s*/i,'')),n=Math.max(1,parseInt(dig.PARCELAS)||1);if(!(v>0))return'';
+  var datas=faDatasVenc(dig.VENCIMENTOS),alvo=p;
+  if(!confirm('Criar '+n+' parcela(s) de honorários fixos ('+fmtM(v)+' no total) no Financeiro'+(p?' no processo '+(p.num||p.tipoAcao||''):' de '+c.nome)+'?'))return'';
+  if(!alvo){alvo={id:uid(),avulso:true,st:'Ativo',area:'Sem processo',criadoEm:new Date().toISOString(),val:r2(v),cli:c.nome,cliId:c.id,tipoAcao:'Contrato de honorários',data:todayStr,obs:'Criado a partir do contrato gerado pela ficha de atendimento.'};honAvulsos.unshift(alvo)}
+  else if(!(+alvo.val>0))alvo.val=r2(v);
+  var antes=parcs.length;gerarParcelasProc(alvo.id,v,n,datas[0]||addDays(todayStr,30));
+  if(datas.length===n)parcs.slice(antes).forEach(function(px,i){px.venc=datas[i]});
+  honRecalc(alvo.id);return n+' parcela(s) criada(s) no Financeiro'}
+function faContrRegistrar(c,ids,dig,p){
+  if(ids.indexOf('gt-contrato')>-1){c.contratoEm=todayStr;c.contrato={em:todayStr,exito:dig.PERCENTUAL_EXITO||'',futuras:dig.PERCENTUAL_PARCELAS||'',qtdFuturas:dig.QTD_PARCELAS_FUTURAS||'',procId:p?p.id:''};c.notif56Em=''}
+  if(ids.indexOf('gt-senha')>-1)c.anexoSenhaEm=todayStr;
+}
+// ---------- cláusula 5.6: falta de documentos (35 dias + 10 dias) ----------
+function cl56Pend(c){return docsPendentes.filter(function(d){return d.cliId===c.id&&d.status==='pendente'})}
+function cl56Ajuizado(c){return procs.some(function(p){return(p.cliId===c.id||(cliDoProc(p)||{}).id===c.id)&&p.num})}
+function cl56Itens(){var e=escritorio(),r=[];clientes.forEach(function(c){if(!c.contratoEm||c.notif56Em)return;if(c.contratoEm>addDays(todayStr,-35))return;var l=cl56Pend(c);if(!l.length)return;
+  r.push({ch:'cl56-'+c.id+'-'+c.contratoEm,grupo:'Notificação de documentos (cláusula 5.6)',ic:'file-alert',cli:c,tit:'Contrato de '+fmt(c.contratoEm)+' · '+l.length+' documento(s) pendente(s) há mais de 35 dias',urg:true,ao:function(){c.notif56Em=todayStr;saveAll()},
+    msg:'Olá, '+primeiroNome(c.nome)+'! Aqui é do escritório '+e.nome+'.\n\nConforme a cláusula 5.6 do contrato de honorários assinado em '+fmt(c.contratoEm)+', ainda não recebemos os seguintes documentos, necessários para o seu caso:\n'+l.map(function(d){return'• '+d.nome}).join('\n')+'\n\nPedimos que os envie em até 10 (dez) dias a contar desta mensagem. Sem eles não conseguimos dar andamento e, persistindo a falta antes do ajuizamento, o contrato e a procuração poderão ser encerrados, nos termos do contrato. Lembramos que a demora pode causar a perda de direitos (prescrição ou decadência).\n\nSe tiver dificuldade para conseguir algum documento, fale com a gente que ajudamos.\n\n'+e.advogado+' — '+e.oab})});return r}
+function cl56Vencidos(){return clientes.filter(function(c){return c.notif56Em&&addDays(c.notif56Em,10)<todayStr&&cl56Pend(c).length&&!c.cl56Resolvido})}
+// ---------- nota fiscal a cada honorário recebido ----------
+function nfCriarTarefa(f){if(!f||!(+f.val>0)||tarefas.some(function(t){return t.finId===f.id}))return;
+  tarefas.unshift({id:uid(),titulo:'Emitir nota fiscal — '+(f.cliNome||'cliente')+' — '+fmtM(f.val),procId:procs.some(function(p){return p.id===f.procId})?f.procId:'',resp:'',prazo:todayStr,prior:'media',obs:'Honorário recebido em '+fmt(f.data)+' ('+(f.desc||'')+'). Cláusula 3.8 do contrato: a Contratada emite a NFS-e correspondente. Ao concluir, anote o nº da nota.',done:false,origem:'nf',finId:f.id})}
+function nfPendentes(){return tarefas.filter(function(t){return t.origem==='nf'&&!t.done})}
+// ---------- repasse ao cliente (RPV, precatório, alvará) ----------
+var rpCtx=null;
+function repasseAbrir(pid){var p=procs.filter(function(x){return x.id===pid})[0];if(!p)return;var c=cliDoProc(p)||cliPorNome(p.cli)||{nome:p.cli};rpCtx={p:p,c:c};
+  var pc=(c.contrato&&c.contrato.exito)||'';document.getElementById('rp-t').textContent='Repasse ao cliente — '+(c.nome||p.cli);
+  ['rp-val','rp-desp','rp-outros','rp-outros-d'].forEach(function(id){document.getElementById(id).value=''});document.getElementById('rp-perc').value=pc;document.getElementById('rp-orig').value='RPV';document.getElementById('rp-data').value=todayStr;
+  document.getElementById('rp-perc-info').textContent=pc?'Percentual de êxito do contrato gerado em '+fmt(c.contrato.em)+'.':'Contrato sem percentual registrado no CRM: confira no contrato assinado.';repasseCalc();openModal('mRepasse')}
+function repasseNums(){var nv=function(id){var x=lerValorBR(document.getElementById(id).value);return x>0?x:0},v=nv('rp-val'),pc=parseFloat(String(document.getElementById('rp-perc').value).replace(',','.'))||0,ds=nv('rp-desp'),ot=nv('rp-outros');
+  var h=r2(v*pc/100),rep=r2(v-h-ds-ot);return{v:v,pc:pc,h:h,ds:ds,ot:ot,od:document.getElementById('rp-outros-d').value.trim(),rep:rep,orig:document.getElementById('rp-orig').value,data:document.getElementById('rp-data').value||todayStr}}
+function repasseCalc(){var n=repasseNums();document.getElementById('rp-res').innerHTML='<div><span>Valor levantado</span><b>'+fmtM(n.v)+'</b></div><div><span>(−) Honorários de êxito '+String(n.pc).replace('.',',')+'%</span><b>'+fmtM(n.h)+'</b></div>'+(n.ds?'<div><span>(−) Despesas a reembolsar</span><b>'+fmtM(n.ds)+'</b></div>':'')+(n.ot?'<div><span>(−) '+esc(n.od||'Outros descontos')+'</span><b>'+fmtM(n.ot)+'</b></div>':'')+'<div class="rp-tot"><span>Valor a repassar ao cliente</span><b>'+fmtM(n.rep)+'</b></div>'+(n.rep<0?'<div style="color:#b91c1c;font-size:12px">O total de descontos passa do valor levantado: confira.</div>':'')}
+function repasseTexto(n){var e=escritorio(),c=rpCtx.c,p=rpCtx.p;
+  return'RECIBO DE REPASSE\n\nEu, '+(c.nome||p.cli).toLocaleUpperCase('pt-BR')+(c.doc?', CPF nº '+fmtDoc(c.doc):'')+', declaro ter recebido de GUERRA E TORRES ADVOCACIA, CNPJ nº 70.228.559/0001-59, a quantia de '+fmtM(n.rep)+' ('+valorExtenso(n.rep)+'), referente ao repasse do valor levantado por '+n.orig+' em '+fmt(n.data)+(p.num?', no processo nº '+p.num:'')+'.\n\nDEMONSTRATIVO\nValor levantado: '+fmtM(n.v)+'\n(−) Honorários contratuais de êxito ('+String(n.pc).replace('.',',')+'%): '+fmtM(n.h)+(n.ds?'\n(−) Despesas reembolsadas ao escritório: '+fmtM(n.ds):'')+(n.ot?'\n(−) '+(n.od||'Outros descontos')+': '+fmtM(n.ot):'')+'\nValor repassado: '+fmtM(n.rep)+'\n\nDou plena quitação quanto ao valor recebido.\n\n'+(cliCidadeUF(c)||'Itumbiara/GO')+', '+dataExtenso(todayStr)+'.\n\n\n_________________________________________\n'+(c.nome||p.cli).toLocaleUpperCase('pt-BR')+(c.doc?'\nCPF nº '+fmtDoc(c.doc):'')}
+function repasseRecibo(){var n=repasseNums();if(!(n.v>0)){alert('Informe o valor levantado.');return}docJanela('Recibo de repasse — '+(rpCtx.c.nome||rpCtx.p.cli),repasseTexto(n),{whats:rpCtx.c.tel})}
+function repasseWhats(){var n=repasseNums(),c=rpCtx.c,e=escritorio();if(!(n.v>0)){alert('Informe o valor levantado.');return}
+  abrirWhats(c.tel,'Olá, '+primeiroNome(c.nome||'')+'! Boa notícia: o valor do seu processo'+(rpCtx.p.num?' nº '+rpCtx.p.num:'')+' foi liberado ('+n.orig+').\n\nValor levantado: '+fmtM(n.v)+'\nHonorários de êxito ('+String(n.pc).replace('.',',')+'%, conforme o contrato): '+fmtM(n.h)+(n.ds?'\nDespesas do processo: '+fmtM(n.ds):'')+(n.ot?'\n'+(n.od||'Outros descontos')+': '+fmtM(n.ot):'')+'\n*Valor a receber: '+fmtM(n.rep)+'*\n\nVamos combinar o repasse. Lembre-se: o pagamento sai somente de conta de GUERRA E TORRES ADVOCACIA e nunca pedimos depósito para liberar valores.\n\n'+e.advogado+' — '+e.oab)}
+function repasseLancar(){var n=repasseNums(),p=rpCtx.p,c=rpCtx.c;if(!(n.h>0)){alert('Não há honorários de êxito a lançar.');return}
+  if(!confirm('Lançar '+fmtM(n.h)+' de honorários de êxito em Entradas (Financeiro)?'))return;
+  var f={id:uid(),tipo:'receita',data:n.data,desc:'Honorários de êxito ('+String(n.pc).replace('.',',')+'%) — '+(c.nome||p.cli)+' — '+n.orig,val:n.h,cat:'Honorários contratuais',forma:'',rec:'nao',obs:'Valor levantado '+fmtM(n.v)+'; repasse ao cliente '+fmtM(n.rep)+'.',ativo:true,cliId:c.id||'',cliNome:c.nome||p.cli||'',procId:p.id};
+  fins.unshift(f);nfCriarTarefa(f);ands.push({id:uid(),procId:p.id,data:n.data,tipo:'Levantamento',desc:n.orig+' levantado: '+fmtM(n.v)+'. Honorários de êxito '+fmtM(n.h)+'; repasse ao cliente '+fmtM(n.rep)+'.',por:sbUser?sbUser.email:''});
+  saveAll();closeModal('mRepasse');toast('Honorários lançados, andamento registrado e tarefa de nota fiscal criada.','ok');if(document.getElementById('detPanel').dataset.id===p.id)openPanel(p.id)}
+function repasseBtnHtml(pid){return'<div class="dps"><h4>Valores do processo</h4><button class="btn bo bs" onclick="repasseAbrir(\''+pid+'\')"><i class="ti ti-calculator"></i> Calcular repasse (RPV, precatório, alvará)</button></div>'}
+// ---------- requerimentos no INSS ----------
+var reqs=ld('jur_req',[]);
+STORE.jur_req=[function(){return reqs},function(v){reqs=v}];NOME_LISTA.jur_req='requerimentos INSS';
+var REQ_ST=['Em análise','Exigência','Perícia/avaliação agendada','Concedido','Indeferido','Em recurso'];
+function reqDias(){return+(cfg.reqDias||90)}
+function reqAberto(r){return r.st!=='Concedido'&&r.st!=='Indeferido'}
+function reqIdade(r){return r.der?Math.round((new Date(todayStr+'T12:00')-new Date(r.der+'T12:00'))/864e5):0}
+function reqDemorados(){return reqs.filter(function(r){return reqAberto(r)&&r.st!=='Em recurso'&&reqIdade(r)>reqDias()})}
+var ptAba='protocolos';
+function ptAbasHtml(){return'<div style="display:flex;gap:6px;margin-bottom:12px"><button class="btn '+(ptAba==='protocolos'?'bp':'bo')+'" onclick="ptAba=\'protocolos\';renderProtocolos()"><i class="ti ti-send"></i> Protocolos nos tribunais</button><button class="btn '+(ptAba==='inss'?'bp':'bo')+'" onclick="ptAba=\'inss\';renderProtocolos()"><i class="ti ti-building-bank"></i> Requerimentos no INSS'+(reqDemorados().length?' <span class="msg-nb">'+reqDemorados().length+'</span>':'')+'</button></div>'}
+function renderReqs(){
+  var tc=document.getElementById('tab-content'),l=reqs.slice().sort(function(a,b){return(reqAberto(b)-reqAberto(a))||(reqIdade(b)-reqIdade(a))});
+  tc.innerHTML='<div class="page-header"><div class="page-title"><div class="page-icon"><i class="ti ti-send"></i></div><h2>Protocolos</h2></div><button class="btn bp" onclick="reqAbrir()"><i class="ti ti-plus"></i> Novo requerimento</button></div>'+ptAbasHtml()+
+   '<div class="msg-topo" style="background:#eff6ff;border-color:#bfdbfe;color:#1e3a8a">Alertar demora na análise depois de <input type="number" min="15" max="400" value="'+reqDias()+'" style="width:60px" onchange="cfg.reqDias=Math.max(15,+this.value||90);cfgSalvar();renderReqs()"> dias da DER. <span style="flex:1"></span><small>Número definido por você: confira o prazo aplicável ao benefício antes de impetrar mandado de segurança.</small></div>'+
+   '<div class="card">'+(l.length?'<table class="gt-table"><thead><tr><th>Cliente</th><th>Benefício</th><th>DER</th><th>Protocolo</th><th>Situação</th><th>Tempo</th></tr></thead><tbody>'+l.map(function(r){var d=reqIdade(r),dem=reqAberto(r)&&r.st!=='Em recurso'&&d>reqDias();
+     return'<tr onclick="reqAbrir(\''+r.id+'\')" style="cursor:pointer"><td><b>'+esc(r.cli)+'</b></td><td>'+esc(r.ben||'')+'</td><td>'+(r.der?fmt(r.der):'—')+'</td><td style="font-size:12px">'+esc(r.prot||'—')+'</td><td>'+esc(r.st)+'</td><td>'+(reqAberto(r)?'<span class="badge '+(dem?'b-urgente':'b-gold')+'">'+d+' dias</span>'+(dem?'<div style="font-size:10.5px;color:#b91c1c;margin-top:2px">demora: avaliar mandado de segurança</div>':''):'<span style="color:var(--text3)">encerrado</span>')+'</td></tr>'}).join('')+'</tbody></table>':'<div class="empty" style="padding:24px"><i class="ti ti-building-bank"></i>Nenhum requerimento cadastrado.</div>')+'</div>'}
+function reqAbrir(id){var r=id?reqs.filter(function(x){return x.id===id})[0]:{st:'Em análise',der:todayStr};window._reqId=id||'';
+  document.getElementById('rq-cli').value=r.cli||'';document.getElementById('rq-cli').dataset.cliId=r.cliId||'';document.getElementById('rq-ben').value=r.ben||'';document.getElementById('rq-der').value=r.der||'';document.getElementById('rq-prot').value=r.prot||'';
+  document.getElementById('rq-st').innerHTML=REQ_ST.map(function(s){return'<option'+(s===r.st?' selected':'')+'>'+s+'</option>'}).join('');document.getElementById('rq-obs').value=r.obs||'';document.getElementById('rq-del').style.display=id?'':'none';
+  cliAutocomplete('rq-cli');openModal('mReq')}
+function reqSalvar(){var cli=document.getElementById('rq-cli').value.trim();if(!cli){alert('Informe o cliente.');return}var c=cliPorId(document.getElementById('rq-cli').dataset.cliId)||cliPorNome(cli);
+  var o={id:window._reqId||uid(),cli:c?c.nome:cli,cliId:c?c.id:'',ben:document.getElementById('rq-ben').value.trim(),der:document.getElementById('rq-der').value,prot:document.getElementById('rq-prot').value.trim(),st:document.getElementById('rq-st').value,obs:document.getElementById('rq-obs').value.trim(),em:new Date().toISOString()};
+  var i=reqs.findIndex(function(x){return x.id===o.id});if(i<0)reqs.unshift(o);else reqs[i]=o;saveAll();closeModal('mReq');renderProtocolos()}
+function reqExcluir(){if(!confirm('Excluir este requerimento?'))return;reqs=reqs.filter(function(x){return x.id!==window._reqId});saveAll();closeModal('mReq');renderProtocolos()}
+// ---------- acompanhamento depois do protocolo ----------
+function ptPosRecibo(p){var dias=+(cfg.ptConferirDias||10);if(!p||tarefas.some(function(t){return t.ptId===p.id}))return;
+  tarefas.unshift({id:uid(),titulo:'Conferir andamento após protocolo — '+p.tipo+' — '+(p.cli||''),procId:p.procId||'',resp:'',prazo:addDays(todayStr,dias),prior:'media',obs:'Protocolada em '+fmt(todayStr)+(p.recibo&&p.recibo.numero?' (nº '+p.recibo.numero+')':'')+'. Confira no sistema do tribunal se houve despacho ou se a petição foi juntada.',done:false,origem:'protocolo',ptId:p.id})}
+// ---------- backup semanal na pasta do computador ----------
+function bkDados(){var d={v:'4',em:new Date().toISOString(),cfg:cfg};Object.keys(STORE).forEach(function(k){try{d[k]=STORE[k][0]()}catch(e){}});return d}
+function bkUltimo(){try{return localStorage.getItem('gt_bk_ult')||''}catch(e){return''}}
+function bkAtrasado(){var u=bkUltimo();return!u||u<addDays(todayStr,-7)}
+function bkSalvar(silencioso){if(typeof ptRaiz!=='function'||!ptPastaSuportada()){if(!silencioso)exportarTudo();return Promise.resolve(false)}
+  return ptRaiz().then(function(r){return r.getDirectoryHandle('_Backup CRM',{create:true})}).then(function(d){return ptGravar(d,'backup-crm-'+todayStr+'.json',new TextEncoder().encode(JSON.stringify(bkDados())))})
+   .then(function(){try{localStorage.setItem('gt_bk_ult',todayStr)}catch(e){}if(!silencioso)toast('Backup salvo na pasta de clientes › _Backup CRM.','ok');if(currentTab==='meudia')renderMeuDia();return true})
+   .catch(function(e){if(!silencioso&&!(e&&e.name==='AbortError'))toast('Backup: '+esc(e&&e.message||e),'danger');return false})}
+function bkAuto(){if(!bkAtrasado()||!ptPastaSuportada())return;ptHandleGet().then(function(h){if(!h)return;h.queryPermission({mode:'readwrite'}).then(function(s){if(s==='granted')bkSalvar(true)})}).catch(function(){})}
+setTimeout(bkAuto,20000);
+// ---------- atualização semanal ao cliente (sexta) ----------
+function semDia(){return cfg.msgSemDia==null?5:+cfg.msgSemDia}
+function semHoje(){return new Date(todayStr+'T12:00').getDay()===semDia()||!!window._semForcar}
+function semFaseTxt(nome){var t=(cfg.faseTextos||{})[nome];return t||''}
+function semTexto(c){
+  var e=escritorio(),ini=addDays(todayStr,-6),ult=c.ultFases||{},ps=procs.filter(function(p){return!_ENC[p.st]&&(p.cliId===c.id||(cliDoProc(p)||{}).id===c.id)});
+  var t='Olá, '+primeiroNome(c.nome)+'! Aqui é do escritório '+e.nome+'. Segue a atualização semanal '+(ps.length>1?'dos seus processos':'do seu processo')+':\n';
+  ps.forEach(function(p){var fase=rsFaseDe(p),an=ands.filter(function(a){return a.procId===p.id&&a.data>=ini&&a.data<=todayStr}).sort(function(a,b){return a.data.localeCompare(b.data)}),
+    ev=prazos.filter(function(z){return z.procId===p.id&&!z.cumprido&&(z.tipo==='audiencia'||z.tipo==='pericia')&&z.limite>=todayStr&&z.limite<=addDays(todayStr,45)}).sort(function(a,b){return a.limite.localeCompare(b.limite)});
+    t+='\n📁 '+(p.tipoAcao||p.area||'Processo')+(p.num?' — nº '+p.num:'')+'\n';
+    if(fase){t+=(ult[p.id]&&ult[p.id]!==fase?'✅ Avançou de fase: agora está em *'+fase+'*':'📍 Fase atual: *'+fase+'*')+(semFaseTxt(fase)?'\n'+semFaseTxt(fase):'')+'\n'}
+    t+=an.length?'Nesta semana:\n'+an.map(function(a){return'• '+fmt(a.data)+' — '+a.desc}).join('\n')+'\n':'Nesta semana não houve movimentação; seguimos acompanhando.\n';
+    if(ev.length)t+='Próximas datas:\n'+ev.map(function(z){return'• '+fmt(z.limite)+(z.hora?' às '+z.hora:'')+' — '+(z.tipo==='pericia'?(typeof periciaNome==='function'?periciaNome(z):'Perícia'):'Audiência')+(z.local?' ('+z.local+')':'')}).join('\n')+'\n';
+  });
+  var dp=docsPendentes.filter(function(d){return d.cliId===c.id&&d.status==='pendente'});if(dp.length)t+='\n📎 Ainda precisamos de:\n'+dp.map(function(d){return'• '+d.nome}).join('\n')+'\n';
+  return t+'\nQualquer dúvida, é só chamar. Lembre-se: só tratamos de pagamentos pelos canais oficiais do escritório.\n\n'+e.advogado+' — '+e.oab}
+function semItens(){if(!semHoje())return[];var vist={},r=[];procs.filter(function(p){return!_ENC[p.st]}).forEach(function(p){var c=cliDoProc(p)||cliPorNome(p.cli);if(!c||!c.id||vist[c.id])return;vist[c.id]=1;
+  r.push({ch:'sem2-'+c.id+'-'+e2SemanaIni(),grupo:'Atualização semanal',ic:'calendar-stats',cli:c,tit:'Situação dos processos'+(function(){var ult=c.ultFases||{};return procs.some(function(x){return(x.cliId===c.id)&&!_ENC[x.st]&&ult[x.id]&&rsFaseDe(x)&&ult[x.id]!==rsFaseDe(x)})?' · mudou de fase':''})(),msgFn:function(){return semTexto(c)},
+    ao:function(){var f={};procs.forEach(function(x){if((x.cliId===c.id||(cliDoProc(x)||{}).id===c.id)&&!_ENC[x.st])f[x.id]=rsFaseDe(x)});c.ultFases=f;saveAll()}})});return r}
+function semFasesAbrir(){var q=kbQ('kb-proc'),cols=q?q.cols:[],tx=cfg.faseTextos||{};
+  document.getElementById('sf-corpo').innerHTML=cols.length?cols.map(function(c){return'<div class="fgr full"><label>'+esc(c.nome)+'</label><textarea data-fase="'+esc(c.nome)+'" rows="2" placeholder="Explicação simples para o cliente (opcional)">'+esc(tx[c.nome]||'')+'</textarea></div>'}).join(''):'<div class="empty">O quadro "Processos por fase" não tem colunas.</div>';openModal('mSemFases')}
+function semFasesSalvar(){var o={};document.querySelectorAll('#sf-corpo [data-fase]').forEach(function(t){if(t.value.trim())o[t.dataset.fase]=t.value.trim()});cfg.faseTextos=o;cfgSalvar('Textos das fases salvos.');closeModal('mSemFases');renderMensagens()}
+// ---------- editar a mensagem antes de enviar ----------
+function msgEditar(i){var m=window._msgL[i];if(!m)return;window._msgEd=i;document.getElementById('me-t').textContent=m.cli.nome+' — '+m.tit;document.getElementById('me-txt').value=msgTxt(m);openModal('mMsgEd')}
+function msgEditarEnviar(){var m=window._msgL[window._msgEd];if(!m)return;m.msg=document.getElementById('me-txt').value;closeModal('mMsgEd');msgEnviar(window._msgEd)}
+// ---------- Meu dia ----------
+var mdResp='';
+function mdDoResp(nome){if(!mdResp)return true;return!!nome&&respCanon(nome)===mdResp}
+function mdProcResp(pid){var p=procs.filter(function(x){return x.id===pid})[0];return p?p.resp:''}
+function renderMeuDia(){
+  var tc=document.getElementById('tab-content'),am=addDays(todayStr,1),adv=equipeLista().slice(0,2);
+  var pz=prazos.filter(function(z){return!z.cumprido&&z.limite&&z.limite<=am&&z.tipo!=='audiencia'&&z.tipo!=='pericia'&&mdDoResp(z.resp||mdProcResp(z.procId))}).sort(function(a,b){return a.limite.localeCompare(b.limite)});
+  var ev=prazos.filter(function(z){return!z.cumprido&&(z.tipo==='audiencia'||z.tipo==='pericia')&&(z.limite===todayStr||z.limite===am)&&mdDoResp(z.resp||mdProcResp(z.procId))}).sort(function(a,b){return(a.limite+(a.hora||'')).localeCompare(b.limite+(b.hora||''))});
+  var it=intims.filter(function(i){return i.st==='pendente'&&(i.data||'')>=addDays(todayStr,-3)&&mdDoResp(i.resp||mdProcResp(i.procId))});
+  var tr=tarefas.filter(function(t){return!t.done&&t.prazo&&t.prazo<=todayStr&&t.origem!=='nf'&&mdDoResp(t.resp||mdProcResp(t.procId))});
+  var pt=(typeof protocolos!=='undefined'?protocolos:[]).filter(function(p){return(p.status==='enviado'||(p.status!=='protocolado'&&p.prazo&&p.prazo<=addDays(todayStr,3)))&&mdDoResp(mdProcResp(p.procId))});
+  var nm=msgQtdPendente(),al=[];
+  cl56Vencidos().forEach(function(c){al.push('<div class="md-al"><i class="ti ti-file-alert"></i> <b>'+esc(c.nome)+'</b>: prazo de 10 dias da notificação (cláusula 5.6) esgotou em '+fmt(addDays(c.notif56Em,10))+' e ainda há documentos pendentes'+(cl56Ajuizado(c)?' (já há processo ajuizado: o encerramento previsto não se aplica)':' — decidir sobre o encerramento do contrato')+'. <a href="#" onclick="event.preventDefault();abrirFichaCliente(\''+c.id+'\')">abrir</a> · <a href="#" onclick="event.preventDefault();cliPorId(\''+c.id+'\').cl56Resolvido=todayStr;saveAll();renderMeuDia()">resolvido</a></div>')});
+  reqDemorados().forEach(function(r){al.push('<div class="md-al"><i class="ti ti-building-bank"></i> <b>'+esc(r.cli)+'</b>: '+esc(r.ben||'requerimento')+' no INSS há '+reqIdade(r)+' dias sem decisão — avaliar mandado de segurança. <a href="#" onclick="event.preventDefault();ptAba=\'inss\';switchTabById(\'protocolos\')">ver</a></div>')});
+  var nf=nfPendentes();if(nf.length)al.push('<div class="md-al"><i class="ti ti-receipt"></i> <b>'+nf.length+' nota(s) fiscal(is)</b> a emitir de honorários recebidos ('+fmtM(nf.reduce(function(s,t){var f=fins.filter(function(x){return x.id===t.finId})[0];return s+(f?+f.val:0)},0))+'). <a href="#" onclick="event.preventDefault();switchTabById(\'tarefas\')">ver tarefas</a></div>');
+  if(bkAtrasado())al.push('<div class="md-al"><i class="ti ti-database-export"></i> Backup da semana pendente'+(bkUltimo()?' (último: '+fmt(bkUltimo())+')':'')+'. <a href="#" onclick="event.preventDefault();bkSalvar()">salvar agora na pasta</a></div>');
+  var bloco=function(t,ic,l,f){return'<div class="card md-card"><div class="card-header"><h3><i class="ti ti-'+ic+'"></i> '+t+' <span class="md-n">'+l.length+'</span></h3></div>'+(l.length?l.map(f).join(''):'<div class="md-vazio">Nada por aqui.</div>')+'</div>'};
+  var cliP=function(pid){var p=procs.filter(function(x){return x.id===pid})[0];return p?p.cli:''};
+  tc.innerHTML='<div class="page-header"><div class="page-title"><div class="page-icon"><i class="ti ti-sun"></i></div><h2>Meu dia</h2></div><select class="gt-select" onchange="mdResp=this.value;renderMeuDia()"><option value="">Todo o escritório</option>'+adv.map(function(a){return'<option value="'+esc(a)+'"'+(mdResp===a?' selected':'')+'>'+esc(a)+'</option>'}).join('')+'</select></div>'+
+   '<div class="md-topo">'+(function(t){return t.charAt(0).toUpperCase()+t.slice(1)})(new Date(todayStr+'T12:00').toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'}))+(nm?' · <a href="#" onclick="event.preventDefault();atSub=\'msg\';switchTabById(\'atendimentos\')"><b>'+nm+'</b> mensagem(ns) do dia para enviar</a>':'')+'</div>'+
+   (al.length?'<div class="card md-card"><div class="card-header"><h3><i class="ti ti-alert-triangle" style="color:#b91c1c"></i> Atenção <span class="md-n">'+al.length+'</span></h3></div>'+al.join('')+'</div>':'')+
+   '<div class="md-grid">'+
+   bloco('Prazos (vencidos, hoje e amanhã)','alarm',pz,function(z){var at=z.limite<todayStr;return'<div class="md-it'+(at||z.limite===todayStr?' urg':'')+'" onclick="openPrazoModal(\''+z.id+'\')"><b>'+(at?'VENCIDO '+fmt(z.limite):z.limite===todayStr?'HOJE':'Amanhã')+'</b> '+esc(z.desc||'')+'<span>'+esc(cliP(z.procId)||(cliPorId(z.cliId)||{}).nome||'')+(z.estimado?' · prazo estimado':'')+'</span></div>'})+
+   bloco('Audiências e perícias','gavel',ev,function(z){return'<div class="md-it'+(z.limite===todayStr?' urg':'')+'" onclick="openPrazoModal(\''+z.id+'\')"><b>'+(z.limite===todayStr?'Hoje':'Amanhã')+(z.hora?' '+z.hora:'')+'</b> '+(z.tipo==='pericia'?esc(periciaNome(z)):'Audiência')+' — '+esc(cliP(z.procId)||(cliPorId(z.cliId)||{}).nome||'')+'<span>'+esc(z.local||'')+'</span></div>'})+
+   bloco('Intimações novas','bell',it,function(i){return'<div class="md-it" onclick="switchTabById(\'intimacoes\')"><b>'+fmt(i.data)+'</b> '+esc(cliP(i.procId)||i.partes||i.numProc||'')+'<span>'+esc(String(i.teor||'').slice(0,90))+'</span></div>'})+
+   bloco('Tarefas atrasadas e de hoje','checklist',tr,function(t){return'<div class="md-it'+(t.prazo<todayStr?' urg':'')+'" onclick="switchTabById(\'tarefas\')"><b>'+(t.prazo<todayStr?'Atrasada '+fmt(t.prazo):'Hoje')+'</b> '+esc(t.titulo)+'<span>'+esc(t.resp||'')+'</span></div>'})+
+   bloco('Protocolos','send',pt,function(p){return'<div class="md-it'+(p.status==='enviado'?' urg':'')+'" onclick="ptAbrir(\''+p.id+'\')"><b>'+(p.status==='enviado'?'SEM RECIBO':'Prazo '+fmt(p.prazo))+'</b> '+esc(p.tipo)+' — '+esc(p.cli||'')+'<span>'+esc(PT_ST[p.status].n)+'</span></div>'})+
+   '</div>';
+}
+
+var MSG_ORDEM=['Audiências','Perícias','Notificação de documentos (cláusula 5.6)','Protocolos feitos','Documentos pendentes','Honorários vencidos','Atualização semanal','Aniversários','Resumo da semana'];
 function msgQtdPendente(){try{return msgItens().filter(function(m){return!msgFeita(m.ch)&&m.cli.tel}).length}catch(e){return 0}}
 function renderMensagens(){
   var tc=document.getElementById('tab-content'),l=msgItens(),grupos={};l.forEach(function(m){(grupos[m.grupo]=grupos[m.grupo]||[]).push(m)});window._msgL=l;
   var pend=l.filter(function(m){return!msgFeita(m.ch)}).length;
   tc.innerHTML='<div class="page-header"><div class="page-title"><div class="page-icon"><i class="ti ti-phone"></i></div><h2>Atendimentos</h2></div></div>'+atSubnavHtml()+
-    '<div class="msg-topo"><b>'+pend+'</b> mensagem(ns) para hoje · cada uma abre pronta no WhatsApp; o envio é seu. <span style="flex:1"></span>Documentos pendentes há mais de <input type="number" min="1" max="60" value="'+(cfg.msgDiasDocs||7)+'" style="width:52px" onchange="cfg.msgDiasDocs=Math.max(1,+this.value||7);cfgSalvar();renderMensagens()"> dias</div>'+
+    '<div class="msg-topo"><b>'+pend+'</b> mensagem(ns) para hoje · cada uma abre pronta no WhatsApp; o envio é seu. <span style="flex:1"></span>'+(semHoje()?'':'<button class="btn bo bs" onclick="window._semForcar=true;renderMensagens()" title="Normalmente sai toda '+RS_DIAS[semDia()]+'">Gerar atualização semanal agora</button>')+'<button class="btn bo bs" onclick="semFasesAbrir()" title="Explicação de cada fase do quadro, para o cliente">Textos das fases</button> Atualização semanal: <select onchange="cfg.msgSemDia=+this.value;cfgSalvar();renderMensagens()" style="padding:3px 6px;border:1px solid var(--border2);border-radius:6px">'+RS_DIAS.map(function(n,i){return'<option value="'+i+'"'+(i===semDia()?' selected':'')+'>'+n+'</option>'}).join('')+'</select> · Documentos pendentes há mais de <input type="number" min="1" max="60" value="'+(cfg.msgDiasDocs||7)+'" style="width:52px" onchange="cfg.msgDiasDocs=Math.max(1,+this.value||7);cfgSalvar();renderMensagens()"> dias</div>'+
     (l.length?MSG_ORDEM.filter(function(g){return grupos[g]}).map(function(g){return'<div class="card" style="margin-bottom:12px"><div class="card-header"><h3><i class="ti ti-'+grupos[g][0].ic+'"></i> '+g+' <span style="font-weight:400;color:var(--text3);font-size:12px">('+grupos[g].length+')</span></h3></div>'+
       grupos[g].map(function(m){var i=l.indexOf(m),feita=msgFeita(m.ch);return'<div class="msg-it'+(feita?' feita':'')+(m.urg?' urg':'')+'"><div style="flex:1;min-width:0"><b>'+esc(m.cli.nome)+'</b> <span>'+esc(m.tit)+'</span><div class="msg-prev">'+esc(String(msgTxt(m)).replace(/\s+/g,' ').slice(0,150))+'…</div></div>'+
         (m.cli.tel?'<button class="btn '+(feita?'bo':'bp')+' bs" onclick="msgEnviar('+i+')"><i class="ti ti-brand-whatsapp"></i> '+(feita?'Enviar de novo':'WhatsApp')+'</button>':'<span style="font-size:11px;color:#b91c1c">sem telefone</span>')+
-        '<button class="btn bo bs" title="Copiar a mensagem" onclick="msgCopiar('+i+')"><i class="ti ti-copy"></i></button>'+(feita?'<span class="msg-ok"><i class="ti ti-check"></i> enviada</span>':'<button class="btn bo bs" title="Marcar como feita sem enviar" onclick="msgMarcar(window._msgL['+i+'].ch);renderMensagens()"><i class="ti ti-check"></i></button>')+'</div>'}).join('')+'</div>'}).join(''):'<div class="card"><div class="empty" style="padding:28px"><i class="ti ti-mood-smile"></i>Nenhuma mensagem para hoje.</div></div>');
+        '<button class="btn bo bs" title="Ver e editar antes de enviar" onclick="msgEditar('+i+')"><i class="ti ti-pencil"></i></button><button class="btn bo bs" title="Copiar a mensagem" onclick="msgCopiar('+i+')"><i class="ti ti-copy"></i></button>'+(feita?'<span class="msg-ok"><i class="ti ti-check"></i> enviada</span>':'<button class="btn bo bs" title="Marcar como feita sem enviar" onclick="var m=window._msgL['+i+'];if(m.ao)m.ao();msgMarcar(m.ch);renderMensagens()"><i class="ti ti-check"></i></button>')+'</div>'}).join('')+'</div>'}).join(''):'<div class="card"><div class="empty" style="padding:28px"><i class="ti ti-mood-smile"></i>Nenhuma mensagem para hoje.</div></div>');
 }
-function msgEnviar(i){var m=window._msgL[i];if(!m)return;if(m.parcIds){m.parcIds.forEach(function(id){var x=parcs.filter(function(p){return p.id===id})[0];if(x)x.cobradoEm=new Date().toISOString()})}msgMarcar(m.ch);abrirWhats(m.cli.tel,msgTxt(m));renderMensagens()}
+function msgEnviar(i){var m=window._msgL[i];if(!m)return;if(m.ao)try{m.ao()}catch(e){}if(m.parcIds){m.parcIds.forEach(function(id){var x=parcs.filter(function(p){return p.id===id})[0];if(x)x.cobradoEm=new Date().toISOString()})}msgMarcar(m.ch);abrirWhats(m.cli.tel,msgTxt(m));renderMensagens()}
 function msgCopiar(i){var m=window._msgL[i];if(!m)return;var t=msgTxt(m);if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){toast('Mensagem copiada.','ok')});else prompt('Copie:',t)}
 // ATENDIMENTOS
 function renderAtendimentos(){
@@ -3763,7 +3946,7 @@ function openPanel(id){
     '<div class="dps"><h4>Processo</h4><div class="pf"><div class="pl">Número</div><div class="pv">'+(p.num||'—')+'</div></div><div class="pf"><div class="pl">Área · Status</div><div class="pv">'+esc(p.area)+' · '+sbadge(p.st)+'</div></div><div class="pf"><div class="pl">Responsável</div><div class="pv">'+esc(p.resp||'—')+'</div></div>'+kbFaseHtml(p)+(p.trib?'<div class="pf"><div class="pl">Tribunal</div><div class="pv">'+esc(p.trib)+'</div></div>':'')+(p.num?pLinks(p.num,p.area,p.trib):'')+( p.lnk?'<a href="'+esc(p.lnk)+'" target="_blank" class="btn bo bs" style="margin-top:6px"><i class="ti ti-file"></i> Documentos</a>':'')+'</div>'+
     '<div class="dps"><h4>Datas e valores</h4><div class="pf"><div class="pl">'+(p.pzTipo==='audiencia'?'Audiência':p.pzTipo==='pericia'?periciaNome(p):'Prazo')+'</div><div class="pv">'+prazolbl(p.pz)+(pzEvento(p.pzTipo)&&p.pzHora?' às '+esc(p.pzHora):'')+(pzEvento(p.pzTipo)&&(p.audTipo||p.audLocal)?'<div style="font-size:11px;color:var(--text3)">'+esc([p.audTipo,p.audLocal].filter(Boolean).join(' · '))+'</div>':'')+'</div></div><div class="pf"><div class="pl">Horas registradas</div><div class="pv" style="color:var(--gold4)">'+pH.toFixed(1)+'h</div></div></div>'+
     honPainelHtml(p.id)+
-    faFichasHtml('',p.id)+
+    faFichasHtml('',p.id)+repasseBtnHtml(p.id)+
     jpPainelHtml(p.id)+
     (p.obs?'<div class="dps"><h4>Observações</h4><div style="font-size:12px;color:var(--text);line-height:1.5;white-space:pre-wrap">'+esc(p.obs)+'</div></div>':'')+
     '<div class="dps"><h4>Quadro — cartões em aberto ('+pT.length+')</h4>'+(pT.length?pT.map(function(t){return kbTarefaLinha(t,false)}).join(''):'<div style="color:var(--text3);font-size:12px;margin-bottom:6px">Nenhum cartão em aberto.</div>')+(kbNotaDe(p,'kb-proc')?'<div class="kb-nota" style="margin-top:6px"><i class="ti ti-note"></i> '+esc(kbNotaDe(p,'kb-proc'))+'</div>':'')+'<div style="font-size:11px;color:var(--text3);margin-top:8px">Colocar no quadro:</div>'+kbEscolherQuadroHtml(p.id,p.cliId||'')+'</div>'+
@@ -5199,7 +5382,7 @@ function honRegistrar(o){
     parcs.push(np);m.parcCriada=np.id;
   }else{
     var al=honAlocar(proc.id,m.val,m.tipo==='desconto'&&!m.parcAlvo?(o.modo||'ultimas'):m.modo,m.parcAlvo);m.aloc=al.aloc;m.sobra=al.sobra;
-    if(m.tipo==='pagamento'){var f=honFin(m,proc);f.id=uid();fins.unshift(f);m.finId=f.id}
+    if(m.tipo==='pagamento'){var f=honFin(m,proc);f.id=uid();fins.unshift(f);m.finId=f.id;try{nfCriarTarefa(f)}catch(e){}}
   }
   honMovs.push(m);honRecalc(proc.id);
   return m;
@@ -8133,7 +8316,7 @@ function e2Overlay(){
   });
 }
 
-var tabRender={escritorio2d:renderEscritorio2D,kanban:renderKanban,dashboard:renderDashboard,processos:renderProcessos,clientes:renderClientes,tarefas:renderTarefas,prazos:renderPrazos,protocolos:renderProtocolos,intimacoes:renderIntimacoes,atendimentos:renderAtendimentos,horas:renderHoras,minutas:renderMinutas,jurisprudencia:function(){minutaSub='jp';switchTabById('minutas')},agenda:renderAgenda,financeiro:renderFinanceiro,produtividade:renderProdutividade,relatorios:renderRelatorios,assinaturas:renderAssinaturas,calculos:renderCalculos,portais:renderPortais,historico:renderHistorico,config:renderConfig};
+var tabRender={meudia:renderMeuDia,escritorio2d:renderEscritorio2D,kanban:renderKanban,dashboard:renderDashboard,processos:renderProcessos,clientes:renderClientes,tarefas:renderTarefas,prazos:renderPrazos,protocolos:renderProtocolos,intimacoes:renderIntimacoes,atendimentos:renderAtendimentos,horas:renderHoras,minutas:renderMinutas,jurisprudencia:function(){minutaSub='jp';switchTabById('minutas')},agenda:renderAgenda,financeiro:renderFinanceiro,produtividade:renderProdutividade,relatorios:renderRelatorios,assinaturas:renderAssinaturas,calculos:renderCalculos,portais:renderPortais,historico:renderHistorico,config:renderConfig};
 function switchTab(tab,el){
   currentTab=tab;
   document.querySelectorAll('.nav-item').forEach(function(b){b.classList.remove('active')});
